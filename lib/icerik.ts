@@ -39,7 +39,7 @@ export const icerik: Record<Dil, Icerik> = {
   tr: {
     baslik: "Hikmet Karsen | Otel, okul ve kafe için yazılım sistemleri",
     aciklama:
-      "Diyarbakır'da yazılım geliştiriyorum. Otel ön büro programı SeaPMS, kafe sipariş ve kasa sistemi Ord, taksi çağırma uygulaması 44 Taksi ve okullar için kartlı giriş sistemi.",
+      "Diyarbakır'da yazılım geliştiriyorum: otel programı SeaPMS, kafe sipariş sistemi Ord, taksi uygulaması 44 Taksi ve okullar için kartlı giriş sistemi.",
     menu: { dil: "English", dilHref: "/en", atla: "İçeriğe geç" },
     giris: "Otel, okul ve kafelerin günlük işini yürüten yazılım sistemleri geliştiriyorum. Diyarbakır'da yaşıyorum, bilgisayar mühendisliği okuyorum.",
     balon: "Müsait bi' yerde!",
@@ -125,7 +125,7 @@ export const icerik: Record<Dil, Icerik> = {
   en: {
     baslik: "Hikmet Karsen | Software systems for hotels, schools and cafés",
     aciklama:
-      "Software developer in Diyarbakır, Turkey. SeaPMS for hotel front desks, Ord for café orders and payments, the taxi app 44 Taksi, and a card entry system for schools.",
+      "Software developer in Diyarbakır, Turkey. SeaPMS for hotels, Ord for café orders, the taxi app 44 Taksi, and a card entry system for schools.",
     menu: { dil: "Türkçe", dilHref: "/", atla: "Skip to content" },
     giris: "I build software systems that run the daily work of hotels, schools and cafés. I live in Diyarbakır, Turkey, and study computer engineering.",
     balon: "Müsait bi' yerde!",
