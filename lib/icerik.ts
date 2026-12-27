@@ -21,7 +21,9 @@ type Icerik = {
   hat: { menu: string; projeler: string; siteler: string; iletisim: string; son: string; bas: string; korna: string; duraklar: string; kalk: string };
   siteler: { baslik: string; giris: string; ac: string; liste: Site[] };
   eski: { baslik: string; isimler: string[] };
+  simdi: { baslik: string; metin: string };
   hakkinda: { baslik: string; metin: string[] };
+  kimlik: { meslek: string; konular: string[] };
   iletisim: { baslik: string; metin: string };
 };
 
@@ -35,11 +37,11 @@ const adres = {
 
 export const icerik: Record<Dil, Icerik> = {
   tr: {
-    baslik: "Hikmet Karsen | Oyun, mobil uygulama ve işletme yazılımı",
+    baslik: "Hikmet Karsen | Otel, okul ve kafe için yazılım sistemleri",
     aciklama:
-      "Diyarbakır'dan oyun, mobil uygulama ve işletme yazılımı yapıyorum. Müsait Bi' Yerde, Ord, 44 Taksi, SeaPMS, TaleTrails, Relief ve işletme siteleri.",
+      "Diyarbakır'da yazılım geliştiriyorum. Otel ön büro programı SeaPMS, kafe sipariş ve kasa sistemi Ord, taksi çağırma uygulaması 44 Taksi ve okullar için kartlı giriş sistemi.",
     menu: { dil: "English", dilHref: "/en", atla: "İçeriğe geç" },
-    giris: "Oyun, mobil uygulama ve işletme yazılımı yapıyorum. Diyarbakır'da yaşıyorum, bilgisayar mühendisliği okuyorum.",
+    giris: "Otel, okul ve kafelerin günlük işini yürüten yazılım sistemleri geliştiriyorum. Diyarbakır'da yaşıyorum, bilgisayar mühendisliği okuyorum.",
     balon: "Müsait bi' yerde!",
     kart: { seviye: "Altın kart", sehir: "Malatya" },
     hat: { menu: "Menü", projeler: "Projeler", siteler: "Siteler", iletisim: "İletişim", son: "Son durak", bas: "Kalkış", korna: "Korna çal", duraklar: "Duraklar", kalk: "Dolmuş kalkıyor, aşağı kaydır." },
@@ -56,8 +58,8 @@ export const icerik: Record<Dil, Icerik> = {
         id: "ord",
         ad: "Ord",
         metin:
-          "Kafe masasına konan sipariş tableti. Müşteri menüden seçiyor, sipariş mutfağa düşüyor. Garsonu çağırmak ve hesabı istemek de aynı ekranda. Masadaki cihaz, Ord için yazdığım özel yazılımla çalışıyor.",
-        durum: "Geliştiriyorum. Tabletteki ekran uygulamanın kendisi.",
+          "Kafenin siparişini, hesabını ve kasasını yürüten sistem. Müşteri masadaki özel yazılımlı cihazdan seçiyor, sipariş personelin ekranına düşüyor, işletme sahibi günün cirosunu telefonundan görüyor. Fiyatı cihaz değil sunucu hesaplıyor.",
+        durum: "Geliştiriyorum. Gördüğün ekran uygulamanın kendisi.",
         alt: "Yeşil cepheli bir kafenin önünde Ord menüsünü gösteren dev tablet",
       },
       {
@@ -72,8 +74,8 @@ export const icerik: Record<Dil, Icerik> = {
         id: "otel",
         ad: "SeaPMS",
         metin:
-          "Otel resepsiyonu için program. Rezervasyon, oda durumu, giriş çıkış, misafir hesabı ve gün sonu tek yerde. Aynı odayı aynı geceye iki kişiye satmayı veritabanı reddediyor.",
-        durum: "Yapımı sürüyor. Veritabanında 1.100'den fazla otomatik kontrol çalışıyor.",
+          "Birden fazla oteli tek yerden yöneten ön büro programı. Rezervasyon, fiyat, oda durumu, giriş çıkış, misafir hesabı ve gün sonu bir arada. Aynı odayı aynı geceye iki kişiye satmayı veritabanı reddediyor, kimlik numaraları şifreli duruyor.",
+        durum: "Yapımı sürüyor. Veritabanında 1.400'den fazla otomatik kontrol çalışıyor.",
         alt: "Akşam olurken odalarının ışığı sırayla yanan deniz kenarında bir otel",
       },
       {
@@ -109,18 +111,23 @@ export const icerik: Record<Dil, Icerik> = {
     hakkinda: {
       baslik: "Nasıl çalışıyorum",
       metin: [
-        "Bir işi baştan sona kendim yapıyorum. Ekranı çiziyorum, uygulamayı yazıyorum, veritabanını kuruyorum, yayına alıyorum.",
-        "Telefon uygulamalarında Flutter ve React Native, sitelerde Next.js, arka tarafta PostgreSQL ve Supabase kullanıyorum. Oyunu TypeScript ve Three.js ile yazdım.",
+        "En çok, aynı anda birçok kişinin kullandığı, para ve kayıt tutan sistemlerle uğraşıyorum. Bunların zor kısmı ekranda görünmüyor: aynı oda iki kişiye satılmayacak, hesap kuruşu kuruşuna tutacak, bir işletme ötekinin verisini göremeyecek.",
+        "Veritabanını kuruyorum, uygulamayı yazıyorum, yayına alıyorum. Arka tarafta PostgreSQL ve Supabase, telefon uygulamalarında Flutter ve React Native, web tarafında React ve Next.js kullanıyorum.",
       ],
     },
-    iletisim: { baslik: "Bana yaz", metin: "Aklında bir uygulama, oyun ya da işletmen için bir site varsa anlat, bakalım." },
+    simdi: {
+      baslik: "Şu an ne yapıyorum",
+      metin: "Okullar için kartlı giriş sistemi geliştiriyorum. Öğrenci kapıda kartını okutuyor, okula gelmezse ya da ders saatinde çıkarsa velisine SMS gidiyor.",
+    },
+    kimlik: { meslek: "Yazılım geliştirici", konular: ["Otel yönetim yazılımı", "Restoran ve kafe sipariş sistemi", "Okul giriş ve veli bilgilendirme sistemi", "Taksi çağırma uygulaması", "Veritabanı tasarımı", "Mobil uygulama geliştirme"] },
+    iletisim: { baslik: "Bana yaz", metin: "İşletmende hâlâ elle yürüyen bir iş ya da aklında bir uygulama varsa anlat, bakalım." },
   },
   en: {
-    baslik: "Hikmet Karsen | Games, mobile apps and business software",
+    baslik: "Hikmet Karsen | Software systems for hotels, schools and cafés",
     aciklama:
-      "I make games, mobile apps and business software in Diyarbakır, Turkey. Müsait Bi' Yerde, Ord, 44 Taksi, SeaPMS, TaleTrails, Relief and client sites.",
+      "Software developer in Diyarbakır, Turkey. SeaPMS for hotel front desks, Ord for café orders and payments, the taxi app 44 Taksi, and a card entry system for schools.",
     menu: { dil: "Türkçe", dilHref: "/", atla: "Skip to content" },
-    giris: "I make games, mobile apps and business software. I live in Diyarbakır, Turkey, and study computer engineering.",
+    giris: "I build software systems that run the daily work of hotels, schools and cafés. I live in Diyarbakır, Turkey, and study computer engineering.",
     balon: "Müsait bi' yerde!",
     kart: { seviye: "Gold card", sehir: "Malatya" },
     hat: { menu: "Menu", projeler: "Projects", siteler: "Client sites", iletisim: "Contact", son: "Last stop", bas: "Start", korna: "Honk the horn", duraklar: "Stops", kalk: "The minibus is leaving, scroll down." },
@@ -137,8 +144,8 @@ export const icerik: Record<Dil, Icerik> = {
         id: "ord",
         ad: "Ord",
         metin:
-          "An ordering tablet for café tables. The guest picks from the menu and the order lands in the kitchen. Calling the waiter and asking for the bill happen on the same screen. The device on the table runs custom software I wrote for Ord.",
-        durum: "In development. The screen on the tablet is the real app.",
+          "A system that runs a café's orders, bills and till. Guests order from a device on the table that runs custom software, the order shows up on the staff screen, and the owner sees the day's takings on a phone. The server works out every price, not the device.",
+        durum: "In development. The screen shown is the real app.",
         alt: "A giant tablet showing the Ord menu in front of a green café",
       },
       {
@@ -153,8 +160,8 @@ export const icerik: Record<Dil, Icerik> = {
         id: "otel",
         ad: "SeaPMS",
         metin:
-          "Front desk software for hotels. Reservations, room status, check-in and check-out, guest accounts and the end of day live in one place. The database refuses to sell the same room twice for the same night.",
-        durum: "Being built. More than 1,100 automated checks run on the database.",
+          "Front desk software that runs several hotels from one place. It covers reservations, prices, room status, check-in and check-out, guest accounts and the end of day. The database refuses to sell the same room twice for the same night, and ID numbers are stored encrypted.",
+        durum: "Being built. More than 1,400 automated checks run on the database.",
         alt: "A seaside hotel at dusk with its room lights coming on one after another",
       },
       {
@@ -190,10 +197,15 @@ export const icerik: Record<Dil, Icerik> = {
     hakkinda: {
       baslik: "How I work",
       metin: [
-        "I do the whole job myself. I design the screens, write the app, set up the database and put it online.",
-        "I use Flutter and React Native for phone apps, Next.js for sites, and PostgreSQL with Supabase behind them. I wrote the game in TypeScript and Three.js.",
+        "Most of my work is on systems that many people use at once and that keep money and records. The hard part is not on the screen: a room must not be sold twice, a bill has to add up to the last cent, and one business must never see another's data.",
+        "I set up the database, write the app and put it online. I use PostgreSQL and Supabase on the back end, Flutter and React Native for phone apps, and React and Next.js on the web.",
       ],
     },
-    iletisim: { baslik: "Write to me", metin: "If you have an app, a game or a site for your business in mind, tell me about it." },
+    simdi: {
+      baslik: "What I'm working on now",
+      metin: "A card entry system for schools. Students tap their card at the gate, and if one doesn't arrive or leaves during class, the parents get a text message.",
+    },
+    kimlik: { meslek: "Software developer", konular: ["Hotel management software", "Restaurant and café ordering systems", "School entry and parent notification systems", "Taxi apps", "Database design", "Mobile app development"] },
+    iletisim: { baslik: "Write to me", metin: "If something in your business is still done by hand, or you have an app in mind, tell me about it." },
   },
 };

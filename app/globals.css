@@ -128,7 +128,7 @@ p { text-wrap: pretty; }
   .metin, .acilis > div { transition: opacity 0.35s; opacity: 0; }
   .acilis h1 { transition: opacity 0.4s; }
   .dunya:not([data-durak="0"]) .acilis h1 { opacity: 0; }
-  [data-durak="0"] .p-kalkis .acilis > div, [data-durak="1"] .p-musait .metin, [data-durak="2"] .p-ord .metin, [data-durak="3"] .p-relief .metin, [data-durak="4"] .p-otel .metin, [data-durak="5"] .p-taksi .metin, [data-durak="6"] .p-taletrails .metin { opacity: 1; }
+  [data-durak="0"] .p-kalkis .acilis > div, [data-durak="1"] .p-ord .metin, [data-durak="2"] .p-musait .metin, [data-durak="3"] .p-relief .metin, [data-durak="4"] .p-otel .metin, [data-durak="5"] .p-taksi .metin, [data-durak="6"] .p-taletrails .metin { opacity: 1; }
   .dolmus { display: block; }
   .dunya .yolcu { display: block; position: absolute; z-index: 3; bottom: calc(var(--rh) * 0.184 - var(--in)); height: calc(var(--rh) * var(--boy)); left: calc(var(--w) * (var(--i) * 0.95 + var(--yer) / 100)); opacity: 0; transform: translateY(-12%) scale(0.9); transition: opacity 0.25s, transform 0.4s var(--cik); filter: drop-shadow(0 5px 4px rgb(20 10 5 / 0.35)) brightness(var(--isik, 1)); }
   .dunya .yolcu[data-gorunur] { opacity: 1; transform: none; }
@@ -175,6 +175,7 @@ p { text-wrap: pretty; }
 
 .alt-bilgi { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(48px, 8vw, 140px); padding: clamp(96px, 17vh, 200px) var(--kenar) 0; }
 .alt-bilgi h2 { font-size: clamp(1.7rem, 2.5vw, 2.7rem); line-height: 1.08; }
+.alt-bilgi p + h2 { margin-top: 1.7em; }
 .alt-bilgi p { margin-top: 1.1em; max-width: 52ch; font-size: 1.2rem; }
 .alt-bilgi li { font-size: 1.2rem; }
 .alt-bilgi ul { margin-top: 1.3em; display: grid; gap: 0.35em; }

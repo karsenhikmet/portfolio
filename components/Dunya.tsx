@@ -7,6 +7,7 @@ const kis = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // Durakta yavaşlar ama hiç donmaz: kaydırdıkça ekranda hep bir şey hareket eder
 const yol = (t: number) => 0.3 * t + 0.7 * t * t * t * (t * (6 * t - 15) + 10);
 const SON = DURAKLAR.length - 1;
+const ORD = DURAKLAR.findIndex((d) => d.id === "ord"), MUSAIT = DURAKLAR.findIndex((d) => d.id === "musait");
 
 type Ozellik = {
   adlar: string[];
@@ -109,11 +110,11 @@ export default function Dunya({ adlar, hat, balon, dil, children }: Ozellik) {
       }
       const b = Math.abs(konum - yakin) < 0.13;
       if (b !== bekler) { bekler = b; setMola(b); }
-      const gosteri = dokunmatik && (yakin === 2 || yakin === 4 || yakin === 5);
+      const gosteri = dokunmatik && (yakin === ORD || yakin === 4 || yakin === 5);
       const evre = dokunmatik ? kis((simdi - varis - 500) / 3200) : kis((ham - yakin + 0.12) / 0.45);
       const isik = yakin < 4 ? 0 : yakin > 4 ? 6 : Math.round(evre * 6);
       if (isik !== sonIsik) { sonIsik = isik; panolar[4].dataset.isik = String(isik); }
-      const ekran = yakin === 2 ? (evre > 0.72 ? 2 : evre > 0.42 ? 1 : 0) : 0;
+      const ekran = yakin === ORD ? (evre > 0.72 ? 2 : evre > 0.42 ? 1 : 0) : 0;
       if (ekran !== sonEkran) { sonEkran = ekran; panolar[2].dataset.ekran = String(ekran); }
       if (yakin === 5) parilti.style.transform = `translate3d(${(evre * 2 - 1) * 70}%,0,0)`;
       const m = scrollY > iletisim - vh / 2 ? 2 : scrollY > siteler - vh / 2 ? 1 : 0;
@@ -194,7 +195,7 @@ export default function Dunya({ adlar, hat, balon, dil, children }: Ozellik) {
             <img src="/dolmus-ikon.svg" alt="" width={38} height={38} />
           </picture>
         </a>
-        <a href="#musait" aria-current={menu === 0 ? "true" : undefined}>{hat.projeler}</a>
+        <a href={`#${DURAKLAR[1].id}`} aria-current={menu === 0 ? "true" : undefined}>{hat.projeler}</a>
         <a href="#siteler" aria-current={menu === 1 ? "true" : undefined}>{hat.siteler}</a>
         <a className="ust-iletisim" href="#iletisim">{hat.iletisim}</a>
         {dil}
@@ -235,7 +236,7 @@ export default function Dunya({ adlar, hat, balon, dil, children }: Ozellik) {
             <button type="button" className="tabela" aria-expanded={liste} aria-controls="durak-listesi" onClick={() => setListe((v) => !v)}>
               <span key={durak}>{duraklar[durak].ad}</span>
             </button>
-            <span className="balon" data-acik={(durak < 2 && mola) || undefined}>{durak ? balon : hat.kalk}</span>
+            <span className="balon" data-acik={((!durak || durak === MUSAIT) && mola) || undefined}>{durak ? balon : hat.kalk}</span>
           </div>
 
           {liste && (

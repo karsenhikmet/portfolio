@@ -36,7 +36,9 @@ export default function Sayfa({ dil }: { dil: Dil }) {
       "@type": "Person",
       name: "Hikmet Karsen",
       url: ADRES,
-      description: t.giris,
+      jobTitle: t.kimlik.meslek,
+      knowsAbout: t.kimlik.konular,
+      description: t.aciklama,
       email: EPOSTA,
       sameAs: [GITHUB],
       homeLocation: { "@type": "City", name: "Diyarbakır" },
@@ -48,7 +50,7 @@ export default function Sayfa({ dil }: { dil: Dil }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kimlik).replace(/</g, "\\u003c") }} />
       <a className="atla" href="#siteler">{t.menu.atla}</a>
       <Dunya
-        adlar={t.sahneler.map((s) => s.ad)}
+        adlar={DURAKLAR.slice(1).map((d) => t.sahneler.find((s) => s.id === d.id)!.ad)}
         hat={t.hat}
         balon={t.balon}
         dil={<Link className="dil" href={t.menu.dilHref} hrefLang={oteki} lang={oteki} aria-label={t.menu.dil}>{oteki.toUpperCase()}</Link>}
@@ -130,6 +132,8 @@ export default function Sayfa({ dil }: { dil: Dil }) {
         </ul>
         <div className="alt-bilgi">
           <div>
+            <h2>{t.simdi.baslik}</h2>
+            <p>{t.simdi.metin}</p>
             <h2>{t.hakkinda.baslik}</h2>
             {t.hakkinda.metin.map((p) => <p key={p}>{p}</p>)}
           </div>
