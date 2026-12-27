@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: t.baslik,
   description: t.aciklama,
   alternates: { canonical: "/en", languages: { tr: "/", en: "/en", "x-default": "/" } },
-  openGraph: { title: t.baslik, description: t.aciklama, url: "/en", type: "website", siteName: "Hikmet Karsen" },
+  openGraph: { title: t.baslik, description: t.aciklama, url: "/en", type: "website", siteName: "Hikmet Karsen", images: { url: "/opengraph-image.jpg", width: 1200, height: 630 } },
   twitter: { card: "summary_large_image" },
 };
 
