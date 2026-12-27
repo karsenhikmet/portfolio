@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { yazi } from "@/app/fonts";
-import { icerik } from "@/lib/icerik";
+import { ADRES, icerik } from "@/lib/icerik";
 import "@/app/globals.css";
 
 const t = icerik.tr;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hikmetkarsen.com"),
+  metadataBase: new URL(ADRES),
   title: t.baslik,
   description: t.aciklama,
-  alternates: { canonical: "/", languages: { tr: "/", en: "/en" } },
+  alternates: { canonical: "/", languages: { tr: "/", en: "/en", "x-default": "/" } },
   openGraph: { title: t.baslik, description: t.aciklama, url: "/", type: "website", siteName: "Hikmet Karsen" },
   twitter: { card: "summary_large_image" },
 };

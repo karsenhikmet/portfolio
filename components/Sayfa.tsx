@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { DURAKLAR } from "@/lib/hat";
-import { EPOSTA, GITHUB, icerik, type Dil } from "@/lib/icerik";
+import { ADRES, EPOSTA, GITHUB, icerik, type Dil } from "@/lib/icerik";
 import Dunya from "./Dunya";
 import Resim from "./Resim";
 import SonDurak from "./SonDurak";
@@ -25,8 +25,27 @@ export default function Sayfa({ dil }: { dil: Dil }) {
   const t = icerik[dil];
   const oteki = dil === "tr" ? "en" : "tr";
 
+  // Arama motorları ve yapay zekâ aramaları için kimlik bilgisi; metinler sayfadakiyle aynı
+  const kimlik = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: dil === "tr" ? ADRES : `${ADRES}/en`,
+    inLanguage: dil,
+    dateModified: "2026-12-27",
+    mainEntity: {
+      "@type": "Person",
+      name: "Hikmet Karsen",
+      url: ADRES,
+      description: t.giris,
+      email: EPOSTA,
+      sameAs: [GITHUB],
+      homeLocation: { "@type": "City", name: "Diyarbakır" },
+    },
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kimlik).replace(/</g, "\\u003c") }} />
       <a className="atla" href="#siteler">{t.menu.atla}</a>
       <Dunya
         adlar={t.sahneler.map((s) => s.ad)}
