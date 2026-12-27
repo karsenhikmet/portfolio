@@ -31,7 +31,8 @@ export default function Sayfa({ dil }: { dil: Dil }) {
     "@type": "ProfilePage",
     url: dil === "tr" ? ADRES : `${ADRES}/en`,
     inLanguage: dil,
-    dateModified: "2026-12-27",
+    dateCreated: "2026-12-25T10:00:00+03:00",
+    dateModified: "2026-12-27T18:00:00+03:00",
     mainEntity: {
       "@type": "Person",
       name: "Hikmet Karsen",
@@ -40,6 +41,7 @@ export default function Sayfa({ dil }: { dil: Dil }) {
       knowsAbout: t.kimlik.konular,
       description: t.aciklama,
       email: EPOSTA,
+      image: `${ADRES}/opengraph-image.jpg`,
       sameAs: [GITHUB],
       homeLocation: { "@type": "City", name: "Diyarbakır" },
     },
