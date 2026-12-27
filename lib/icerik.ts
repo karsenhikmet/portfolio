@@ -20,7 +20,6 @@ type Icerik = {
   kart: { seviye: string; sehir: string };
   hat: { menu: string; projeler: string; siteler: string; iletisim: string; son: string; bas: string; korna: string; duraklar: string; kalk: string };
   siteler: { baslik: string; giris: string; ac: string; liste: Site[] };
-  eski: { baslik: string; isimler: string[] };
   simdi: { baslik: string; metin: string };
   hakkinda: { baslik: string; metin: string[] };
   kimlik: { meslek: string; konular: string[] };
@@ -41,7 +40,7 @@ export const icerik: Record<Dil, Icerik> = {
     aciklama:
       "Diyarbakır'da yazılım geliştiriyorum: otel programı SeaPMS, kafe sipariş sistemi Ord, taksi uygulaması 44 Taksi ve okullar için kartlı giriş sistemi.",
     menu: { dil: "English", dilHref: "/en", atla: "İçeriğe geç" },
-    giris: "Otel, okul ve kafelerin günlük işini yürüten yazılım sistemleri geliştiriyorum. Diyarbakır'da yaşıyorum, bilgisayar mühendisliği okuyorum.",
+    giris: "Otel, okul ve kafelerin günlük işini yürüten yazılım sistemleri geliştiriyorum: otel programı SeaPMS, kafe sistemi Ord, okullar için kartlı giriş ve taksi uygulaması 44 Taksi. Diyarbakır'da yaşıyorum, bilgisayar mühendisliği okuyorum.",
     balon: "Müsait bi' yerde!",
     kart: { seviye: "Altın kart", sehir: "Malatya" },
     hat: { menu: "Menü", projeler: "Projeler", siteler: "Siteler", iletisim: "İletişim", son: "Son durak", bas: "Kalkış", korna: "Korna çal", duraklar: "Duraklar", kalk: "Dolmuş kalkıyor, aşağı kaydır." },
@@ -68,7 +67,7 @@ export const icerik: Record<Dil, Icerik> = {
         metin:
           "Adet döngüsü takibi. Kadın gününü işliyor, partneri 6 haneli bir kodla bağlanıp o gün nasıl olduğunu görüyor. Partnerin neyi göreceğini kadın seçiyor.",
         durum: "Özel testte. Gördüğün ekranlar yeni arayüzün tasarımı.",
-        alt: "Pembe akşamüstünde otobüs durağında iki dev telefon, birinde Günaydın Elif, diğerinde Elif bugün iyi yazıyor",
+        alt: "Pembe sabah ışığında otobüs durağında iki dev telefon, birinde Günaydın Elif, diğerinde Elif bugün iyi yazıyor",
       },
       {
         id: "otel",
@@ -107,7 +106,6 @@ export const icerik: Record<Dil, Icerik> = {
         { id: "mdc", ad: "Malatya Demir Çelik", adres: adres.mdc, metin: "Malatya'da çelik yapı firması. Bitirdikleri işler sitede kendi fotoğraflarıyla duruyor.", alt: "Malatya Demir Çelik sitesinin projeler sayfası" },
       ],
     },
-    eski: { baslik: "Yaptığım, artık yayında olmayanlar", isimler: ["Elpis Software", "Baran Fotoğraf", "Arion"] },
     hakkinda: {
       baslik: "Nasıl çalışıyorum",
       metin: [
@@ -116,8 +114,8 @@ export const icerik: Record<Dil, Icerik> = {
       ],
     },
     simdi: {
-      baslik: "Şu an ne yapıyorum",
-      metin: "Okullar için kartlı giriş sistemi geliştiriyorum. Öğrenci kapıda kartını okutuyor, okula gelmezse ya da ders saatinde çıkarsa velisine SMS gidiyor.",
+      baslik: "Okullar için giriş sistemi",
+      metin: "Şu an bunu geliştiriyorum. Öğrenci kapıda kartını okutuyor, okula gelmezse ya da ders saatinde çıkarsa velisine SMS gidiyor.",
     },
     kimlik: { meslek: "Yazılım geliştirici", konular: ["Otel yönetim yazılımı", "Restoran ve kafe sipariş sistemi", "Okul giriş ve veli bilgilendirme sistemi", "Taksi çağırma uygulaması", "Veritabanı tasarımı", "Mobil uygulama geliştirme"] },
     iletisim: { baslik: "Bana yaz", metin: "İşletmende hâlâ elle yürüyen bir iş ya da aklında bir uygulama varsa anlat, bakalım." },
@@ -127,7 +125,7 @@ export const icerik: Record<Dil, Icerik> = {
     aciklama:
       "Software developer in Diyarbakır, Turkey. SeaPMS for hotels, Ord for café orders, the taxi app 44 Taksi, and a card entry system for schools.",
     menu: { dil: "Türkçe", dilHref: "/", atla: "Skip to content" },
-    giris: "I build software systems that run the daily work of hotels, schools and cafés. I live in Diyarbakır, Turkey, and study computer engineering.",
+    giris: "I build software systems that run the daily work of hotels, schools and cafés: SeaPMS for hotels, Ord for cafés, card entry for schools and the taxi app 44 Taksi. I live in Diyarbakır, Turkey, and study computer engineering.",
     balon: "Müsait bi' yerde!",
     kart: { seviye: "Gold card", sehir: "Malatya" },
     hat: { menu: "Menu", projeler: "Projects", siteler: "Client sites", iletisim: "Contact", son: "Last stop", bas: "Start", korna: "Honk the horn", duraklar: "Stops", kalk: "The minibus is leaving, scroll down." },
@@ -154,7 +152,7 @@ export const icerik: Record<Dil, Icerik> = {
         metin:
           "Period tracking for two. She logs her day, her partner connects with a 6-digit code and sees how she is doing. She chooses what he can see.",
         durum: "In private testing. The screens shown are the new interface design.",
-        alt: "Two giant phones at a bus stop in pink evening light, her screen and her partner's screen",
+        alt: "Two giant phones at a bus stop in pink morning light, her screen and her partner's screen",
       },
       {
         id: "otel",
@@ -193,7 +191,6 @@ export const icerik: Record<Dil, Icerik> = {
         { id: "mdc", ad: "Malatya Demir Çelik", adres: adres.mdc, metin: "A steel construction company in Malatya. The site shows their finished work in their own photos.", alt: "The projects page of Malatya Demir Çelik" },
       ],
     },
-    eski: { baslik: "Past work, no longer online", isimler: ["Elpis Software", "Baran Fotoğraf", "Arion"] },
     hakkinda: {
       baslik: "How I work",
       metin: [
@@ -202,8 +199,8 @@ export const icerik: Record<Dil, Icerik> = {
       ],
     },
     simdi: {
-      baslik: "What I'm working on now",
-      metin: "A card entry system for schools. Students tap their card at the gate, and if one doesn't arrive or leaves during class, the parents get a text message.",
+      baslik: "Entry system for schools",
+      metin: "This is what I'm building now. Students tap their card at the gate, and if one doesn't arrive or leaves during class, the parents get a text message.",
     },
     kimlik: { meslek: "Software developer", konular: ["Hotel management software", "Restaurant and café ordering systems", "School entry and parent notification systems", "Taxi apps", "Database design", "Mobile app development"] },
     iletisim: { baslik: "Write to me", metin: "If something in your business is still done by hand, or you have an app in mind, tell me about it." },

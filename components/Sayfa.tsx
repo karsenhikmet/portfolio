@@ -32,7 +32,7 @@ export default function Sayfa({ dil }: { dil: Dil }) {
     url: dil === "tr" ? ADRES : `${ADRES}/en`,
     inLanguage: dil,
     dateCreated: "2026-12-25T10:00:00+03:00",
-    dateModified: "2026-12-27T18:00:00+03:00",
+    dateModified: "2026-12-27T20:30:00+03:00",
     mainEntity: {
       "@type": "Person",
       name: "Hikmet Karsen",
@@ -45,6 +45,11 @@ export default function Sayfa({ dil }: { dil: Dil }) {
       sameAs: [GITHUB],
       homeLocation: { "@type": "City", name: "Diyarbakır" },
     },
+    // Projeler sayfadaki sırayla; "SoftwareApplication" fiyat ve puan istediği için genel tür kullanıldı
+    hasPart: [
+      ...DURAKLAR.slice(1).map((d) => t.sahneler.find((s) => s.id === d.id)!).map((s) => ({ name: s.ad, description: s.metin })),
+      { name: t.simdi.baslik, description: t.simdi.metin },
+    ].map((p) => ({ "@type": "CreativeWork", ...p, creator: { "@type": "Person", name: "Hikmet Karsen", url: ADRES } })),
   };
 
   return (
@@ -111,6 +116,17 @@ export default function Sayfa({ dil }: { dil: Dil }) {
         })}
       </Dunya>
 
+      <section className="sistemler">
+        <div>
+          <h2>{t.simdi.baslik}</h2>
+          <p>{t.simdi.metin}</p>
+        </div>
+        <div>
+          <h2>{t.hakkinda.baslik}</h2>
+          {t.hakkinda.metin.map((p) => <p key={p}>{p}</p>)}
+        </div>
+      </section>
+
       <main id="siteler" className="siteler" aria-labelledby="siteler-ad">
         <div className="siteler-bas">
           <h2 id="siteler-ad">{t.siteler.baslik}</h2>
@@ -132,20 +148,6 @@ export default function Sayfa({ dil }: { dil: Dil }) {
             </li>
           ))}
         </ul>
-        <div className="alt-bilgi">
-          <div>
-            <h2>{t.simdi.baslik}</h2>
-            <p>{t.simdi.metin}</p>
-            <h2>{t.hakkinda.baslik}</h2>
-            {t.hakkinda.metin.map((p) => <p key={p}>{p}</p>)}
-          </div>
-          <div>
-            <h2>{t.eski.baslik}</h2>
-            <ul>
-              {t.eski.isimler.map((a) => <li key={a}>{a}</li>)}
-            </ul>
-          </div>
-        </div>
       </main>
 
       <SonDurak tabela={t.hat.son}>

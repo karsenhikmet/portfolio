@@ -7,7 +7,7 @@ const kis = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 // Durakta yavaşlar ama hiç donmaz: kaydırdıkça ekranda hep bir şey hareket eder
 const yol = (t: number) => 0.3 * t + 0.7 * t * t * t * (t * (6 * t - 15) + 10);
 const SON = DURAKLAR.length - 1;
-const ORD = DURAKLAR.findIndex((d) => d.id === "ord"), MUSAIT = DURAKLAR.findIndex((d) => d.id === "musait");
+const [ORD, OTEL, TAKSI, MUSAIT] = ["ord", "otel", "taksi", "musait"].map((id) => DURAKLAR.findIndex((d) => d.id === id));
 
 type Ozellik = {
   adlar: string[];
@@ -66,7 +66,8 @@ export default function Dunya({ adlar, hat, balon, dil, children }: Ozellik) {
       );
       // Dar ekranda yolcular dolmuşun hemen önünde beklesin
       const on = dolmus.offsetLeft + dolmus.offsetWidth + 2;
-      panolar.forEach((p, n) => p.style.setProperty("--kay", `${Math.round(Math.max(0, kaylar[n]))}px`));
+      // Geniş ekranda son pano ekranın soluna tam yaslanamaz; yazısı da o kadar sola alınır
+      panolar.forEach((p, n) => p.style.setProperty("--kay", `${Math.round(Math.min(Math.max(0, kaylar[n]), n === SON ? d : w))}px`));
       bekleyenler.forEach((y) => {
         const n = Number(y.dataset.durak);
         y.style.left = dar ? `${n * adim + kaylar[n] + on + Number(y.dataset.sira) * 30}px` : "";
@@ -110,13 +111,13 @@ export default function Dunya({ adlar, hat, balon, dil, children }: Ozellik) {
       }
       const b = Math.abs(konum - yakin) < 0.13;
       if (b !== bekler) { bekler = b; setMola(b); }
-      const gosteri = dokunmatik && (yakin === ORD || yakin === 4 || yakin === 5);
+      const gosteri = dokunmatik && (yakin === ORD || yakin === OTEL || yakin === TAKSI);
       const evre = dokunmatik ? kis((simdi - varis - 500) / 3200) : kis((ham - yakin + 0.12) / 0.45);
-      const isik = yakin < 4 ? 0 : yakin > 4 ? 6 : Math.round(evre * 6);
-      if (isik !== sonIsik) { sonIsik = isik; panolar[4].dataset.isik = String(isik); }
+      const isik = yakin < OTEL ? 0 : yakin > OTEL ? 6 : Math.round(evre * 6);
+      if (isik !== sonIsik) { sonIsik = isik; panolar[OTEL].dataset.isik = String(isik); }
       const ekran = yakin === ORD ? (evre > 0.72 ? 2 : evre > 0.42 ? 1 : 0) : 0;
-      if (ekran !== sonEkran) { sonEkran = ekran; panolar[2].dataset.ekran = String(ekran); }
-      if (yakin === 5) parilti.style.transform = `translate3d(${(evre * 2 - 1) * 70}%,0,0)`;
+      if (ekran !== sonEkran) { sonEkran = ekran; panolar[ORD].dataset.ekran = String(ekran); }
+      if (yakin === TAKSI) parilti.style.transform = `translate3d(${(evre * 2 - 1) * 70}%,0,0)`;
       const m = scrollY > iletisim - vh / 2 ? 2 : scrollY > siteler - vh / 2 ? 1 : 0;
       if (m !== sonMenu) { sonMenu = m; setMenu(m); }
 
@@ -211,7 +212,7 @@ export default function Dunya({ adlar, hat, balon, dil, children }: Ozellik) {
             {YOLCULAR.map((y) => (
               <div key={y.ad}>
                 <Yolcu ad={y.ad} durak={y.bin} yer={y.yer} sira={0} gorunur={durak < y.bin || (durak === y.bin && mola)} />
-                {y.in <= SON && <Yolcu ad={y.ad} durak={y.in} yer={y.yer + (y.koltuk === 2 ? 5 : 0)} sira={y.koltuk === 0 && y.in === 3 ? 1 : y.koltuk === 2 ? 1 : 0} gorunur={durak > y.in || (durak === y.in && mola)} />}
+                {y.in <= SON && <Yolcu ad={y.ad} durak={y.in} yer={y.yer + (y.koltuk === 2 ? 5 : 0)} sira={y.koltuk === 0 && y.in === 5 ? 1 : y.koltuk === 2 ? 1 : 0} gorunur={durak > y.in || (durak === y.in && mola)} />}
               </div>
             ))}
           </div>
@@ -249,7 +250,7 @@ export default function Dunya({ adlar, hat, balon, dil, children }: Ozellik) {
             </ol>
           )}
 
-          {["cinar", "palmiye", "cinar", "cam", "ladin", "ladin"].map((a, i) => (
+          {["cinar", "palmiye", "cam", "ladin", "ladin", "cinar"].map((a, i) => (
             <picture key={i}>
               <img className="on-agac" data-agac={i} src={`/d/on-${a}.webp`} alt="" loading="lazy" decoding="async" />
             </picture>
