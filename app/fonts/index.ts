@@ -32,4 +32,20 @@ const latinExt = localFont({
   ],
 });
 
-export const yazi = `${latin.variable} ${latinExt.variable}`;
+// Alfa Slab One (SIL OFL): başlıklar
+const alfa = localFont({
+  src: "./alfa-slab-one-latin-400-normal.woff2",
+  variable: "--alfa",
+  display: "swap",
+  declarations: [{ prop: "unicode-range", value: "U+0000-00FF,U+0131,U+2000-206F" }],
+});
+
+const alfaExt = localFont({
+  src: "./alfa-slab-one-latin-ext-400-normal.woff2",
+  variable: "--alfa-ext",
+  display: "swap",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0100-0130,U+0132-02BA,U+1E00-1E9F" }],
+});
+
+export const yazi = [latin, latinExt, alfa, alfaExt].map((f) => f.variable).join(" ");

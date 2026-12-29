@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   verification: { other: { "msvalidate.01": "165715D1E441FA6E49E48CDB53789A4D" } }, // Bing Webmaster Tools
 };
 
-export const viewport: Viewport = { themeColor: "#e4ebec" };
+export const viewport: Viewport = { themeColor: "#f3c9a4" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
