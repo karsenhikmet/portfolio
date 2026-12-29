@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ADRES, EPOSTA, GITHUB, icerik, type Dil, type SahneId } from "@/lib/icerik";
+import { projeler, projeYolu, type ProjeAdi } from "@/lib/projeler";
+import Ust from "./Ust";
 import Yolculuk from "./Yolculuk";
 
 // Resim ölçüleri: yüklenirken sayfa zıplamasın
@@ -30,7 +32,6 @@ function C({ id, g, s }: { id: string; g?: string; s?: string }) {
 export default function Sayfa({ dil }: { dil: Dil }) {
   const t = icerik[dil];
   const y = t.yolculuk;
-  const oteki = dil === "tr" ? "en" : "tr";
   const s = Object.fromEntries(t.sahneler.map((x) => [x.id, x])) as Record<SahneId, (typeof t.sahneler)[number]>;
 
   // Arama motorları ve yapay zekâ aramaları için kimlik bilgisi
@@ -59,11 +60,18 @@ export default function Sayfa({ dil }: { dil: Dil }) {
       .map((p) => ({ "@type": "CreativeWork", ...p, creator: { "@type": "Person", name: "Hikmet Karsen", url: ADRES } })),
   };
 
-  const proje = (no: string, id: SahneId) => (
+  const detay = (ad: ProjeAdi) => (
+    <p className="detay">
+      <Link href={projeYolu(dil, ad)} aria-label={`${projeler[dil].projeler[ad].ad}: ${projeler[dil].ac}`}>{projeler[dil].ac}</Link>
+    </p>
+  );
+
+  const proje = (no: string, id: SahneId, ad?: ProjeAdi) => (
     <section id={no}>
       <h2>{s[id].ad}</h2>
       <p>{s[id].kisa}</p>
       <p className="durum">{s[id].durum}</p>
+      {ad && detay(ad)}
     </section>
   );
 
@@ -71,17 +79,7 @@ export default function Sayfa({ dil }: { dil: Dil }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kimlik).replace(/</g, "\\u003c") }} />
       <a className="atla" href="#siteler">{t.menu.atla}</a>
-      <nav className="ust" aria-label={t.hat.menu}>
-        <a className="ust-ev" href="#kalkis" aria-label="Hikmet Karsen">
-          <picture>
-            <img src="/dolmus-ikon.svg" alt="" width={38} height={38} />
-          </picture>
-        </a>
-        <a href="#ord">{t.hat.projeler}</a>
-        <a href="#siteler">{t.hat.siteler}</a>
-        <a className="ust-iletisim" href="#iletisim">{t.hat.iletisim}</a>
-        <Link className="dil" href={t.menu.dilHref} hrefLang={oteki} lang={oteki} aria-label={t.menu.dil}>{oteki.toUpperCase()}</Link>
-      </nav>
+      <Ust dil={dil} oteki={t.menu.dilHref} />
 
       {/* Alttan üste: son durak, oyun, relief, masal, taksi, okul, otel, kafe, kabin, açılış */}
       <div id="sahne" aria-hidden="true">
@@ -127,9 +125,10 @@ export default function Sayfa({ dil }: { dil: Dil }) {
             <h2>{s.ord.ad}</h2>
             <p>{s.ord.kisa}</p>
             <ol>{y.ord.map((x) => <li key={x}>{x}</li>)}</ol>
+            {detay("ord")}
           </section>
-          {proje("y4", "otel")}
-          <section id="y5"><h2>{t.simdi.baslik}</h2><p>{t.simdi.metin}</p></section>
+          {proje("y4", "otel", "seapms")}
+          <section id="y5"><h2>{t.simdi.baslik}</h2><p>{t.simdi.metin}</p>{detay("okul")}</section>
           {proje("y6", "taksi")}
           {proje("y8", "taletrails")}
           {proje("y9", "relief")}
