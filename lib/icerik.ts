@@ -56,7 +56,7 @@ export const icerik: Record<Dil, Icerik> = {
         ad: "Müsait Bi' Yerde",
         kisa: "Dolmuş kaptanı olduğun bir telefon oyunu. Arkadan para uzatılıyor, üstünü denkleştirip yolcuyu tam yerinde indiriyorsun.",
         metin:
-          "Dolmuş kaptanı olduğun bir telefon oyunu. Arkadan para uzatılıyor, üstünü denkleştirip yolcuyu tam yerinde indiriyorsun. İçinde 6 hat, 60 sefer ve 12 yolcu tipi var.",
+          "Dolmuş kaptanı olduğun bir telefon oyunu. Arkadan para uzatılıyor, üstünü denkleştirip yolcuyu tam yerinde indiriyorsun. İçinde 10 semt, 100 sefer ve 18 yolcu tipi var.",
         durum: "Oynanıyor. Telefon testleri bitince mağazalara çıkacak.",
       },
       {
@@ -94,9 +94,9 @@ export const icerik: Record<Dil, Icerik> = {
       {
         id: "taletrails",
         ad: "TaleTrails",
-        kisa: "Çocuklar için Türkçe sesli masal uygulaması. Masal okunurken sırası gelen kelime ekranda renkleniyor.",
+        kisa: "Çocuklar için Türkçe sesli masal uygulaması. Anlatım sürerken yazısı ekranda harf harf açılıyor, etkileşimli masalda sıradaki sahneyi çocuk seçiyor.",
         metin:
-          "Çocuklar için Türkçe sesli masal uygulaması. Masal okunurken sırası gelen kelime ekranda renkleniyor, çocuk dinlerken yazıyı da takip ediyor.",
+          "Çocuklar için Türkçe sesli masal uygulaması. Anlatım sürerken yazısı ekranda harf harf açılıyor. Etkileşimli masalda sıradaki sahneyi çocuk seçiyor.",
         durum: "Kapalı testte. Gördüğün ekran yeni arayüzün tasarımı.",
       },
     ],
@@ -121,7 +121,7 @@ export const icerik: Record<Dil, Icerik> = {
     },
     simdi: {
       baslik: "Okullar için giriş sistemi",
-      metin: "Şu an bunu geliştiriyorum. Öğrenci kapıda kartını okutuyor, okula gelmezse ya da ders saatinde çıkarsa velisine SMS gidiyor.",
+      metin: "Şu an bunu geliştiriyorum. Öğrenci kapıda kartını okutacak, okul gelmeyenleri tek listede görecek. Veliye haberi görevli kontrol edip gönderecek.",
     },
     kimlik: { meslek: "Yazılım geliştirici", konular: ["Otel yönetim yazılımı", "Restoran ve kafe sipariş sistemi", "Okul giriş ve veli bilgilendirme sistemi", "Taksi çağırma uygulaması", "Veritabanı tasarımı", "Mobil uygulama geliştirme"] },
     iletisim: { baslik: "Bana yaz", metin: "İşletmende hâlâ elle yürüyen bir iş ya da aklında bir uygulama varsa anlat, bakalım." },
@@ -185,9 +185,9 @@ export const icerik: Record<Dil, Icerik> = {
       {
         id: "taletrails",
         ad: "TaleTrails",
-        kisa: "Audio stories for children, in Turkish. Each word changes colour on screen as it is read.",
+        kisa: "Audio stories for children, in Turkish. The text opens letter by letter during the narration, and in the interactive story the child picks the next scene.",
         metin:
-          "Audio stories for children, in Turkish. Each word changes colour as it is read, so the child can follow the text while listening.",
+          "Audio stories for children, in Turkish. The text opens letter by letter during the narration. In the interactive story the child picks the next scene.",
         durum: "In closed testing. The screen shown is the new interface design.",
       },
     ],
