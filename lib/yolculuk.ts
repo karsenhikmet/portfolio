@@ -63,59 +63,71 @@ export function baslat() {
     hazir = false,
     sonT = -1,
     kareNo = 0,
-    bitti = false;
+    bitti = false,
+    disarida = false,
+    izH = 0,
+    sayac = 0;
 
-  // --- görseller: önce ilk sahne, sonra sırayla
+  // --- görseller: hafızada sadece yakındaki sahneler durur, uzaktakiler bırakılır (telefon sayfayı baştan yüklemesin)
+  const ARALIK: Record<string, [number, number]> = {
+    s1: [0, 3.9],
+    s2: [2.8, 7.5],
+    s3: [6.3, 11.5],
+    s4: [10.1, 13.8],
+    s5: [13.2, 18.1],
+    s6: [17, 20.7],
+    s8: [19.6, 23.7],
+    s9: [22.5, 26.3],
+    s10: [24.9, 29.1],
+    s7: [27.7, 31],
+  };
   const resimler = Array.from(document.querySelectorAll<El>("#sahne img"));
   for (const r of resimler) r.ad = (r.dataset.g || r.dataset.t)!;
+  const araligi = (r: El) => ARALIK[r.closest(".sc")?.id ?? ""] ?? [10, 26.3];
+  const adres = (r: El) => "/d/" + r.ad + (r.dataset.g && kucuk ? "-k" : "") + ".webp";
   const yukle = (r: El) => {
-    r.src = "/d/" + r.ad + (r.dataset.g && kucuk ? "-k" : "") + ".webp";
+    if (r.getAttribute("src")) return Promise.resolve();
+    r.src = adres(r);
     return r
       .decode()
       .catch(() => {})
       .then(() => {
+        if (!r.getAttribute("src")) return;
         r.tamam = 1;
         sonT = -1;
       });
   };
-  const ilk = ["sur", "suron", "dolmus", "j1", "j2"].map($),
-    sira = [
-      "teker",
-      "gobek",
-      "ot",
-      "yol",
-      "kabin",
-      "nazar",
-      "kapi",
-      "kafe",
-      "o1",
-      "sokak",
-      "gecen",
-      "o2",
-      "o3",
-      "silen",
-      "osonuk",
-      "otel-isik",
-      "ogece",
-      "osabah",
-      "malatya",
-      "taksi-arac",
-      "k1",
-      "k2",
-      "masal",
-      "em",
-      "relief-fon",
-      "er1",
-      "er2",
-      "oyun",
-      "eo1",
-      "eo2",
-      "arka",
-      "istanbul",
-    ].map($);
+  const uzak = (r: El) => {
+    const [a, b] = araligi(r);
+    return Math.max(a - hedef, hedef - b, 0);
+  };
+  const birak = () => {
+    for (const r of resimler)
+      if (r.getAttribute("src") && uzak(r) > 6.5) {
+        r.removeAttribute("src");
+        r.tamam = 0;
+        sonT = -1;
+      }
+  };
+  let yukleniyor = false;
+  const pencere = async () => {
+    birak();
+    if (yukleniyor) return;
+    yukleniyor = true;
+    while (!bitti) {
+      const r = resimler.filter((x) => !x.getAttribute("src") && uzak(x) < 4.5).sort((x, y) => uzak(x) - uzak(y))[0];
+      if (!r) break;
+      await yukle(r);
+    }
+    yukleniyor = false;
+  };
+  const ilk = ["sur", "suron", "dolmus", "j1", "j2"].map($);
 
   function olc() {
     const s = $("sahne");
+    s.style.display = "";
+    disarida = false;
+    izH = $("iz").offsetHeight;
     bar = parseFloat(getComputedStyle(s).top) || 0;
     vw = s.clientWidth;
     vh = s.clientHeight;
@@ -579,7 +591,15 @@ export function baslat() {
     if (Math.abs(hedef - t) < 0.0004) t = hedef;
     hiz += (((t - e) / dt) * 1000 - hiz) * 0.12;
     if (hazir && giris < 1) giris = az.matches ? 1 : Math.min(1, giris + (1 - giris) * (1 - Math.exp(-dt / 420)) + (0.0004 * dt) / 16);
-    if (document.hidden || scrollY > $("iz").offsetHeight + 40 || (t === sonT && giris === 1 && t > 6.4 && (t < 17 || az.matches))) return;
+    // Yolculuk bitince sahne tamamen kapanır: sayfa sonunda esneyince arkadan görünmesin
+    const dis = scrollY > izH;
+    if (dis !== disarida) {
+      disarida = dis;
+      $("sahne").style.display = dis ? "none" : "";
+      sonT = -1;
+    }
+    if (hazir && ++sayac % 12 === 0) void pencere();
+    if (document.hidden || dis || (t === sonT && giris === 1 && t > 6.4 && (t < 17 || az.matches))) return;
     sonT = t;
     ciz(t, z);
   }
@@ -602,12 +622,15 @@ export function baslat() {
   olc();
   oku();
   t = hedef;
-  Promise.all([...ilk.map(yukle), document.fonts.ready]).then(async () => {
+  Promise.all([...(hedef < 4 ? ilk.map(yukle) : []), document.fonts.ready]).then(async () => {
     hazir = true;
     sifirla();
-    for (const r of sira) {
+    // Dosyaları sırayla önbelleğe indir; çözülmüş resimler hafızada tutulmaz
+    for (const u of new Set([...resimler].sort((x, y) => araligi(x)[0] - araligi(y)[0]).map(adres))) {
       if (bitti) return;
-      await yukle(r);
+      await fetch(u)
+        .then((c) => c.blob())
+        .catch(() => {});
     }
   });
   kareNo = requestAnimationFrame(kare);
