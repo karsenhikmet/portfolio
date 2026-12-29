@@ -100,10 +100,10 @@ export const icerik: Record<Dil, Icerik> = {
       ac: "Siteyi aç",
       liste: [
         { id: "ozalper", ad: "Özalper Taksi", adres: adres.ozalper, metin: "Malatya'da taksi durağı. Telefon ve WhatsApp düğmesi ilk ekranda, gece taksi arayan başka bir şey aramıyor.", alt: "Özalper Taksi sitesinin sarı ana sayfası" },
-        { id: "karsen", ad: "Karsen Baustoff", adres: adres.karsen, metin: "Almanya Pfungstadt'ta boyacı ve sıvacılara malzeme satan mağaza. Site Almanca.", alt: "Karsen Baustoff sitesinin turuncu ana sayfası ve mağaza fotoğrafı" },
+        { id: "karsen", ad: "Karsen Baustoff", adres: adres.karsen, metin: "Almanya'da Frankfurt bölgesinin büyük boya ve yapı malzemesi firmalarından. Site Almanca.", alt: "Karsen Baustoff sitesinin turuncu ana sayfası ve firmanın fotoğrafı" },
         { id: "cezeri", ad: "Cezeri Metal", adres: adres.cezeri, metin: "Diyarbakır Bağcılar'da demir doğrama ve kaynak atölyesi.", alt: "Cezeri Metal sitesinin siyah turuncu ana sayfası" },
         { id: "wammtt", ad: "WAMMTT", adres: adres.wammtt, metin: "Giyim markasının internet mağazası.", alt: "WAMMTT sitesinden güneş gözlüklü iki manken" },
-        { id: "mdc", ad: "Malatya Demir Çelik", adres: adres.mdc, metin: "Malatya'da çelik yapı firması. Bitirdikleri işler sitede kendi fotoğraflarıyla duruyor.", alt: "Malatya Demir Çelik sitesinin projeler sayfası" },
+        { id: "mdc", ad: "Malatya Demir Çelik", adres: adres.mdc, metin: "Malatya'da çelik yapı firması. Bitirdikleri işler sitede kendi fotoğraflarıyla duruyor. Arkasında firmaya özel hazırladığım bir yönetim paneli var.", alt: "Malatya Demir Çelik sitesinin projeler sayfası" },
       ],
     },
     hakkinda: {
@@ -185,10 +185,10 @@ export const icerik: Record<Dil, Icerik> = {
       ac: "Open site",
       liste: [
         { id: "ozalper", ad: "Özalper Taksi", adres: adres.ozalper, metin: "A taxi stand in Malatya. The phone and WhatsApp buttons are on the first screen, because someone who needs a cab at night wants nothing else.", alt: "The yellow home page of Özalper Taksi" },
-        { id: "karsen", ad: "Karsen Baustoff", adres: adres.karsen, metin: "A shop in Pfungstadt, Germany, that supplies painters and plasterers. The site is in German.", alt: "The orange home page of Karsen Baustoff with a photo of the shop" },
+        { id: "karsen", ad: "Karsen Baustoff", adres: adres.karsen, metin: "A large paint and building materials company in the Frankfurt area of Germany. The site is in German.", alt: "The orange home page of Karsen Baustoff with a photo of the company" },
         { id: "cezeri", ad: "Cezeri Metal", adres: adres.cezeri, metin: "A metalwork and welding shop in Bağcılar, Diyarbakır.", alt: "The black and orange home page of Cezeri Metal" },
         { id: "wammtt", ad: "WAMMTT", adres: adres.wammtt, metin: "The online store of a clothing brand.", alt: "Two models in sunglasses from the WAMMTT site" },
-        { id: "mdc", ad: "Malatya Demir Çelik", adres: adres.mdc, metin: "A steel construction company in Malatya. The site shows their finished work in their own photos.", alt: "The projects page of Malatya Demir Çelik" },
+        { id: "mdc", ad: "Malatya Demir Çelik", adres: adres.mdc, metin: "A steel construction company in Malatya. The site shows their finished work in their own photos, with a custom admin panel I built for them behind it.", alt: "The projects page of Malatya Demir Çelik" },
       ],
     },
     hakkinda: {
