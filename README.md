@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hikmet Karsen · Portföy
 
-## Getting Started
+[![Diyarbakır’dan başlayan dolmuş yolculuğu](https://raw.githubusercontent.com/karsenhikmet/karsenhikmet/main/assets/kalkis.jpg)](https://www.hikmetkarsen.com)
 
-First, run the development server:
+[Siteyi aç](https://www.hikmetkarsen.com) · [English](https://www.hikmetkarsen.com/en) · [GitHub](https://github.com/karsenhikmet)
 
-```bash
+Diyarbakır’dan bir dolmuşla yola çıkıp yedi projeyi geziyorsun. Kaydırdıkça manzara, yolcular ve günün saati değişiyor. Doğrudan teknik anlatımlara geçmek için aşağıdaki üç duraktan birini seçebilirsin.
+
+| Proje | Ele aldığım sorun |
+| --- | --- |
+| [SeaPMS](https://www.hikmetkarsen.com/projeler/seapms) | İki resepsiyonist aynı odayı aynı geceye atamaya çalışırsa ne olur? |
+| [Ord](https://www.hikmetkarsen.com/projeler/ord) | Bağlantı koptuğunda aynı sipariş mutfağa iki kez nasıl düşmez? |
+| [Okul Giriş](https://www.hikmetkarsen.com/projeler/okul) | Farklı okuyuculardan gelen kart numaraları nasıl eşleştirilir? |
+
+Bu repo portföy sitesinin kaynak kodunu içerir. Tanıtılan ürünlerin kodları ayrı depolarda tutuluyor.
+
+## Yerel geliştirme
+
+Node.js 22 veya 24 ve npm ile repo kökünde çalıştırın.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[Türkçe](http://localhost:3000) ve [İngilizce](http://localhost:3000/en) sayfalar aynı bileşenleri kullanır. Kod denetimi için `npm run lint`, üretim derlemesi için `npm run build`, derlenen siteyi açmak için `npm start` kullanılır.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## İçerik ve sahneler
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Değişiklik | İlgili dosya |
+| --- | --- |
+| Türkçe ve İngilizce metinler, iletişim adresleri | [lib/icerik.ts](lib/icerik.ts) |
+| Teknik proje sayfaları ve adresleri | [lib/projeler.ts](lib/projeler.ts) |
+| Sahne sırası ve bağlantı hedefleri | [components/Sayfa.tsx](components/Sayfa.tsx) |
+| Kaydırma ilerlemesi ve sahne geçişleri | [lib/yolculuk.ts](lib/yolculuk.ts) |
+| Yol uzunluğu, mobil görünüm ve tipografi | [app/globals.css](app/globals.css) |
 
-## Learn More
+Kaydırma mesafesini değiştirmek için `#iz` yüksekliğinin `vh` ve `lvh` değerlerini birlikte güncelleyin. Sahne bağlantıları aynı zaman çizelgesine göre konumlanır.
 
-To learn more about Next.js, take a look at the following resources:
+## English
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A bilingual portfolio built with Next.js, React and TypeScript. Follow a minibus through seven projects, or jump to the engineering notes for [SeaPMS](https://www.hikmetkarsen.com/en/projects/seapms), [Ord](https://www.hikmetkarsen.com/en/projects/ord) and [the school entry system](https://www.hikmetkarsen.com/en/projects/okul).

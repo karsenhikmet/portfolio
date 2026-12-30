@@ -3,7 +3,7 @@ export type Dil = "tr" | "en";
 // www'li adres: hikmetkarsen.com oraya yönleniyor, arama motorlarına tek adres gösterilmeli
 export const ADRES = "https://www.hikmetkarsen.com";
 export const EPOSTA = "hikmet@hikmetkarsen.com";
-export const GITHUB = "https://github.com/timeless-perfections";
+export const GITHUB = "https://github.com/karsenhikmet";
 
 export type SahneId = "musait" | "ord" | "taksi" | "otel" | "taletrails" | "relief";
 

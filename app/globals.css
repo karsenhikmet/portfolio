@@ -56,7 +56,7 @@ p { text-wrap: pretty; }
 .tik::after { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid #fff; border-width: 0 2.4px 2.4px 0; transform: rotate(45deg); }
 .dolu { background: #f5a524; }
 #yagmur { position: absolute; left: -20%; top: -512px; width: 140%; height: calc(100% + 1024px); background: url("/d/yagmur.webp") 0 0 / 512px; will-change: transform; opacity: 0.55; }
-#iz { position: relative; width: 1px; height: 2731vh; height: 2731lvh; }
+#iz { position: relative; width: 1px; height: 1800vh; height: 1800lvh; }
 #iz span { position: absolute; top: calc(var(--t) / 33.2 * (100% - 100vh)); top: calc(var(--t) / 33.2 * (100% - 100lvh)); scroll-margin-top: 0; }
 #yazi { color: #fff6e3; font-size: 17px; }
 #yazi section { position: fixed; top: var(--bar); left: clamp(20px, 4vw, 72px); opacity: 0; visibility: hidden; will-change: transform, opacity; pointer-events: none; max-width: 27em; }
