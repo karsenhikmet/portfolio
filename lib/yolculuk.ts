@@ -25,6 +25,17 @@ export function baslat() {
     istanbul: [2688, 1512],
     taksi: [2112, 800],
     jant2: [200, 200],
+    "jant-gece": [300, 300],
+    "dolmus-gece": [3000, 1026],
+    "dolmus-sabah": [2088, 1026],
+    ogr1: [357, 1033],
+    ogr2: [368, 972],
+    ogr3: [327, 908],
+    ogr4: [368, 949],
+    ogr5: [335, 943],
+    sof1: [394, 1127],
+    sof2: [401, 1107],
+    sof3: [354, 1129],
     arka: [1028, 1200],
     "masal-s": [2688, 1512],
     "relief-s": [2688, 2412],
@@ -321,6 +332,17 @@ export function baslat() {
         koy($(i), X, Y, w);
       });
     }
+    // Sahnelerin içinden geçen dolmuş: (x, yer) sol alt, v ölçek, yol tekerin döndüğü mesafe
+    const arac = (gov: string, j: string[], x: number, yer: number, v: number, op = 1) => {
+      const e = $(gov);
+      say(e, op);
+      koy(e, x, yer - 1006 * v, v);
+      [527.4, 1572.6].forEach((c, i) => {
+        const w = $(j[i]);
+        say(w, e.tamam ? op : 0);
+        koy(w, x + (c - 92.7) * v, yer - 1006 * v + (872 - 92.7) * v, 0.618 * v, x / (141 * v));
+      });
+    };
     // ---------- 4. gece otel. Kafeden buraya dolmuş ekranı silerek geçer
     const genis = vw > 600,
       sis = $("silen"),
@@ -354,13 +376,18 @@ export function baslat() {
       zem("z4", y + 1512 * kk);
       gor($("osonuk"), !!$("osonuk").tamam);
       const kat = [1512, 1010, 888, 770, 650, 528, 0],
-        ad = ara(t, 10.9, 12.4) * 6,
+        ad = ara(t, 11.75, 12.7) * 6,
         ka = Math.min(5, Math.floor(ad)),
         ke = ad >= 6 ? -900 : ar(kat[ka], kat[ka + 1], kis((ad - ka) * 4));
       const ot = $("otel-isik");
       gor(ot, !!ot.tamam);
       koy(ot, x, y - 900 * kk, kk);
       kes(ot, ke <= -900 ? "none" : `inset(${(((900 + ke) / 2412) * 100).toFixed(2)}% 0 0 0)`);
+      // dolmuş lobinin önüne yanaşır, durunca ışıklar yanar; kamera kalkarken yoluna devam eder
+      const vv = (dik ? 0.4 : 0.3) * kk,
+        dur = x + (dik ? 1290 : 2020) * kk - 2088 * vv,
+        gir = 1 - Math.pow(1 - ara(t, 10.75, 11.9), 2);
+      arac("og", ["og1", "og2"], ar(-2500 * vv, dur, gir) + Math.pow(ara(t, 12.85, 13.7), 2) * (vw + 300 * kk - dur), y + (dik ? 1400 : 1385) * kk, vv);
       $("s4").style.opacity = String(1 - ara(t, 13.35, 13.65));
     }
     // ---------- 5. okul: gece açık kapı, sabah kartlı geçiş
@@ -385,6 +412,25 @@ export function baslat() {
       koy(g, x, y - 900 * k, k);
       say(m, gun);
       koy(m, x, y - 900 * k, k);
+      // gece gelen dolmuş kapıda bekler, gün doğar, çekilince kart sırası görünür
+      const vv = 0.44 * k,
+        gir = 1 - Math.pow(1 - ara(t, 14.25, 15.0), 2),
+        cik = Math.pow(ara(t, 15.6, 16.5), 2),
+        dx = x + 1390 * k - 1044 * vv,
+        ax = ar(-2700 * vv, dx, gir) + cik * (vw + 80 - dx);
+      arac("ds", ["ds1", "ds2"], ax, y + 1478 * k, vv, gun > 0 ? 1 : 0);
+      arac("dg", ["dg1", "dg2"], ax, y + 1478 * k, vv, 1 - gun);
+      // sıra: çocuklar kapıya doğru birer birer ilerler
+      kes($("kuyruk"), cik < 1 ? `inset(0 ${kis(vw - (cik > 0 ? ax + 1044 * vv : 0), 0, vw).toFixed(1)}px 0 0)` : "none");
+      const boy = 0.262 * k,
+        sira = [0, 1, 2, 3, 4];
+      sira.forEach((i) => {
+        const e = $("c" + (i + 1)),
+          a = ara(t, 16.15 + i * 0.09, 16.6 + i * 0.09),
+          ad = yum(a) * 74;
+        gor(e, !!e.tamam);
+        koy(e, x + (1500 + i * 85 - ad) * k, y + (1400 + (i % 2) * 7) * k - (N[e.ad][1] - 7) * boy - Math.abs(Math.sin(a * Math.PI * 2)) * 4 * k, boy);
+      });
       zem("z5", y + 1512 * k);
     }
     // silecek: ekranın altındaki bir noktadan döner, arkasında yeni sahneyi bırakır
@@ -415,15 +461,19 @@ export function baslat() {
       const k = dik ? (vw * 2.5) / 2688 : cov * 1.08,
         alt = dik ? sv * (genis ? 0.72 : 0.64) : vh + (1512 * k - vh) * 0.25,
         y = alt - 1512 * k,
-        gel = git(t, 17.3, 18.5),
-        git2 = git(t, 19.5, 20.6),
+        gel = ara(t, 17.35, 18.65),
+        git2 = ara(t, 19.35, 20.5),
         x = kis((dik ? vw * 0.5 : vw * 0.5) - ar(1100, 1400, ara(t, 17, 20.6)) * k, vw - 2688 * k, 0);
       const m = $("malatya");
       gor(m, !!m.tamam);
       koy(m, x, y - 900 * k, k);
-      const gn = dik ? vw * 0.98 : Math.min(vw * 0.5, vh * 1.05),
+      // durak: dolmuş önden geçer, arkasında bekleyen taksi ve telefonuna bakan şoförler kalır
+      const gn = dik ? vw * 0.86 : Math.min(vw * (vw < 1200 ? 0.35 : 0.42), vh * 0.88),
         v = gn / 2112,
-        tx = ar(-gn * 1.1, dik ? vw * 0.01 : vw * 0.46, gel) + git2 * vw * 0.8,
+        dv = v * (dik ? 1.25 : 1.3),
+        dgx = ar(-3000 * dv, vw + 60, gel),
+        tx0 = vw * (dik ? 0.03 : vw < 1200 ? 0.45 : 0.36),
+        tx = tx0 + git2 * git2 * vw * 0.95,
         ty = y + 1420 * k - 790 * v,
         a = (tx + gn) / (101 * v);
       const e = $("taksi-arac"),
@@ -440,6 +490,15 @@ export function baslat() {
         gor(w, ok && !!w.tamam);
         koy(w, tx + (c - 100) * v, ty + 541.2 * v, v, a);
       });
+      const perde = dgx + 1044 * dv;
+      kes($("durak"), gel < 1 ? `inset(0 ${kis(vw - perde, 0, vw).toFixed(1)}px 0 0)` : "none");
+      const sv0 = v * 0.76;
+      (dik ? [0.13, 0.42, 0.7] : [0.98, 1.13, 1.28]).forEach((o, i) => {
+        const s = $("f" + (i + 1));
+        gor(s, !!s.tamam);
+        koy(s, tx0 + o * gn, y + (dik ? 1322 : 1385) * k - (N[s.ad][1] - 7) * sv0, sv0);
+      });
+      arac("tg", ["tg1", "tg2"], dgx, y + 1492 * k, dv);
       zem("z6", y + 1512 * k);
       const dz = az.matches ? 0 : (z * 0.95) % 512;
       $("yagmur").style.transform = `translate3d(${(-dz * 0.22).toFixed(1)}px,${dz.toFixed(1)}px,0)`;

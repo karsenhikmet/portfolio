@@ -34,7 +34,7 @@ p { text-wrap: pretty; }
 
 /* Açılış yolculuğu: bütün hareket lib/yolculuk.ts'de */
 #sahne { position: fixed; left: 0; top: var(--bar); width: 100%; height: calc(100vh - var(--bar)); height: calc(100lvh - var(--bar)); overflow: hidden; contain: strict; background: #f3c9a4; }
-.sc, #on { position: absolute; inset: 0; }
+.sc, #on, #durak, #kuyruk { position: absolute; inset: 0; }
 .sc { visibility: hidden; }
 #s3, #s4, #s5, #s6, #s8, #s9, #s10 { background: #140e0c; }
 #s4 { background:linear-gradient(#132541 58%,#140e0c 58%) }

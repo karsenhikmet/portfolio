@@ -87,9 +87,9 @@ export default function Sayfa({ dil }: { dil: Dil }) {
         <div className="sc" id="s10" style={{ background: "none" }}><C id="eo1" s="ekran-oyun-1" /><C id="eo2" s="ekran-oyun-2" /><C id="oyun" g="oyun-s" /><div className="zem" id="z10" /></div>
         <div className="sc" id="s9"><C id="er1" s="ekran-relief-1" /><C id="er2" s="ekran-relief-2" /><C id="relief-fon" g="relief-s" /><div className="zem" id="z9" /></div>
         <div className="sc" id="s8"><C id="em" s="ekran-masal" /><C id="masal" g="masal-s" /><div className="zem" id="z8" /></div>
-        <div className="sc" id="s6"><C id="malatya" g="malatya" /><C id="taksi-arac" g="taksi" /><C id="k1" s="jant2" /><C id="k2" s="jant2" /><div id="yagmur" /><div className="zem" id="z6" /></div>
-        <div className="sc" id="s5"><C id="ogece" g="okul-gece" /><C id="osabah" g="okul-sabah" /><div className="zem" id="z5" /></div>
-        <div className="sc" id="s4"><C id="osonuk" g="otel-sonuk" /><C id="otel-isik" g="otel" /><div className="zem" id="z4" /></div>
+        <div className="sc" id="s6"><C id="malatya" g="malatya" /><div id="durak"><C id="f1" s="sof1" /><C id="f2" s="sof2" /><C id="f3" s="sof3" /><C id="taksi-arac" g="taksi" /><C id="k1" s="jant2" /><C id="k2" s="jant2" /></div><C id="tg" g="dolmus-gece" /><C id="tg1" s="jant-gece" /><C id="tg2" s="jant-gece" /><div id="yagmur" /><div className="zem" id="z6" /></div>
+        <div className="sc" id="s5"><C id="ogece" g="okul-gece" /><C id="osabah" g="okul-sabah" /><div id="kuyruk">{[1, 2, 3, 4, 5].map((i) => <C key={i} id={`c${i}`} s={`ogr${i}`} />)}</div><C id="ds" g="dolmus-sabah" /><C id="ds1" s="jant" /><C id="ds2" s="jant" /><C id="dg" g="dolmus-gece" /><C id="dg1" s="jant-gece" /><C id="dg2" s="jant-gece" /><div className="zem" id="z5" /></div>
+        <div className="sc" id="s4"><C id="osonuk" g="otel-sonuk" /><C id="otel-isik" g="otel" /><C id="og" g="dolmus-gece" /><C id="og1" s="jant-gece" /><C id="og2" s="jant-gece" /><div className="zem" id="z4" /></div>
         <div className="sc" id="s3">
           <C id="sokak" g="sur" /><C id="gecen" g="dolmus" /><C id="kafe" g="kafe" />
           <C id="o1" s="ord-1" /><C id="o2" s="ord-2" /><C id="o3" s="ord-3" /><div className="zem" id="z3" />
