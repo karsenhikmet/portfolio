@@ -2,7 +2,7 @@
 
 [![Diyarbakır’dan başlayan dolmuş yolculuğu](https://raw.githubusercontent.com/karsenhikmet/karsenhikmet/main/assets/kalkis.jpg)](https://www.hikmetkarsen.com)
 
-[Siteyi aç](https://www.hikmetkarsen.com) · [English](https://www.hikmetkarsen.com/en) · [GitHub](https://github.com/karsenhikmet)
+[Siteyi aç](https://www.hikmetkarsen.com) · [English](https://www.hikmetkarsen.com/en) · [Web projeleri](docs/web.md) · [GitHub](https://github.com/karsenhikmet)
 
 Diyarbakır’dan bir dolmuşla yola çıkıp yedi projeyi geziyorsun. Kaydırdıkça manzara, yolcular ve günün saati değişiyor. Doğrudan teknik anlatımlara geçmek için aşağıdaki üç duraktan birini seçebilirsin.
 
