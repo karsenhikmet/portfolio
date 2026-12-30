@@ -14,10 +14,10 @@ const olcu: Record<string, [number, number]> = {
   mdc: [1376, 540],
 };
 
-// Yolculuktaki sıra. t: sahnenin kaydırma çizelgesindeki yeri (lib/yolculuk.ts, 0-31)
+// Yolculuktaki sıra. t: sahnenin kaydırma çizelgesindeki yeri (lib/yolculuk.ts, 0-33,2)
 const sira: { id: SahneId | "okul"; t: number }[] = [
   { id: "ord", t: 8.9 }, { id: "otel", t: 12.4 }, { id: "okul", t: 16.5 }, { id: "taksi", t: 19 },
-  { id: "taletrails", t: 21.7 }, { id: "relief", t: 24.3 }, { id: "musait", t: 26.7 },
+  { id: "taletrails", t: 21.7 }, { id: "relief", t: 26.4 }, { id: "musait", t: 28.9 },
 ];
 
 // Çizim katmanı: g büyük ve küçük boyu olan, s tek boy görsel. Kaynağı lib/yolculuk.ts ekrana göre seçer
@@ -85,13 +85,19 @@ export default function Sayfa({ dil }: { dil: Dil }) {
       <div id="sahne" aria-hidden="true">
         <div className="sc" id="s7"><C id="istanbul" g="istanbul" /><C id="arka" g="arka" /></div>
         <div className="sc" id="s10" style={{ background: "none" }}><C id="eo1" s="ekran-oyun-1" /><C id="eo2" s="ekran-oyun-2" /><C id="oyun" g="oyun-s" /><div className="zem" id="z10" /></div>
-        <div className="sc" id="s9"><C id="er1" s="ekran-relief-1" /><C id="er2" s="ekran-relief-2" /><C id="relief-fon" g="relief-s" /><div className="zem" id="z9" /></div>
         <div className="sc" id="s8"><C id="em" s="ekran-masal" /><C id="masal" g="masal-s" /><div className="zem" id="z8" /></div>
-        <div className="sc" id="s6"><C id="malatya" g="malatya" /><div id="durak"><C id="f1" s="sof1" /><C id="f2" s="sof2" /><C id="f3" s="sof3" /><C id="taksi-arac" g="taksi" /><C id="k1" s="jant2" /><C id="k2" s="jant2" /></div><C id="tg" g="dolmus-gece" /><C id="tg1" s="jant-gece" /><C id="tg2" s="jant-gece" /><div id="yagmur" /><div className="zem" id="z6" /></div>
-        <div className="sc" id="s5"><C id="ogece" g="okul-gece" /><C id="osabah" g="okul-sabah" /><div id="kuyruk">{[1, 2, 3, 4, 5].map((i) => <C key={i} id={`c${i}`} s={`ogr${i}`} />)}</div><C id="ds" g="dolmus-sabah" /><C id="ds1" s="jant" /><C id="ds2" s="jant" /><C id="dg" g="dolmus-gece" /><C id="dg1" s="jant-gece" /><C id="dg2" s="jant-gece" /><div className="zem" id="z5" /></div>
-        <div className="sc" id="s4"><C id="osonuk" g="otel-sonuk" /><C id="otel-isik" g="otel" /><C id="og" g="dolmus-gece" /><C id="og1" s="jant-gece" /><C id="og2" s="jant-gece" /><div className="zem" id="z4" /></div>
+        <div className="sc" id="s9">
+          <C id="sokak-r" g="sokak" />
+          <div className="bildirim" id="b-elif"><i className="halka">15</i><p><b>{y.elif[0]}</b>{y.elif[1]}</p></div>
+          <div className="bildirim mor" id="b-ona"><p><b>{y.ona[0]}</b>{y.ona[1]}</p><i className="tik" /></div>
+          <div className="zem" id="z9" />
+        </div>
+        <div id="isik" />
+        <div className="sc" id="s6"><C id="durak" g="durak" /><C id="taksi-arac" g="taksi-2" /><C id="k1" s="jant2" /><C id="k2" s="jant2" /><C id="tg" g="dolmus-gece-2" /><C id="tg1" s="jant-gece" /><C id="tg2" s="jant-gece" /><div className="bildirim sari" id="b-taksi"><i className="dolu">44</i><p><b>{y.cagri[0]}</b>{y.cagri[1]}</p></div><div id="yagmur" /><div className="zem" id="z6" /></div>
+        <div className="sc" id="s5"><C id="ogece" g="okul-gece" /><C id="osabah" g="okul-sabah" /><div id="kuyruk"><C id="sira" g="okul-sira" /></div><C id="ds" g="dolmus-sabah-2" /><C id="ds1" s="jant" /><C id="ds2" s="jant" /><C id="dg" g="dolmus-gece-2" /><C id="dg1" s="jant-gece" /><C id="dg2" s="jant-gece" /><div className="zem" id="z5" /></div>
+        <div className="sc" id="s4"><C id="osonuk" g="otel-sonuk" /><C id="otel-isik" g="otel" /><C id="og" g="dolmus-gece-2" /><C id="og1" s="jant-gece" /><C id="og2" s="jant-gece" /><div className="zem" id="z4" /></div>
         <div className="sc" id="s3">
-          <C id="sokak" g="sur" /><C id="gecen" g="dolmus" /><C id="kafe" g="kafe" />
+          <C id="sokak" g="sur" /><C id="gecen" g="dolmus-2" /><C id="kafe" g="kafe" />
           <C id="o1" s="ord-1" /><C id="o2" s="ord-2" /><C id="o3" s="ord-3" /><div className="zem" id="z3" />
         </div>
         <div className="sc" id="s2"><C id="yol" g="yol" /><C id="kapi" g="kapi" /><C id="nazar" s="nazar" /><C id="kabin" g="kabin" /></div>
@@ -99,13 +105,12 @@ export default function Sayfa({ dil }: { dil: Dil }) {
           <div id="on">
             <C id="sur" g="sur" />
             <div id="isim"><span>HİKMET</span> <span>KARSEN</span></div>
-            <C id="suron" g="sur-on" /><C id="dolmus" g="dolmus" /><C id="j1" s="jant" /><C id="j2" s="jant" /><C id="ot" g="ot" />
+            <C id="suron" g="sur-on" /><C id="dolmus" g="dolmus-2" /><C id="j1" s="jant" /><C id="j2" s="jant" /><C id="ot" g="ot" />
           </div>
           <C id="teker" g="teker" /><C id="gobek" g="gobek" />
         </div>
-        <C id="silen" g="dolmus" />
+        <C id="silen" g="dolmus-2" />
         <div id="silecek" />
-        <div id="sayfa" />
         <div id="golge" />
       </div>
 

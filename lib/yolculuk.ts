@@ -7,7 +7,6 @@ export function baslat() {
   const N: Record<string, [number, number]> = {
     sur: [2688, 2532],
     "sur-on": [2688, 265],
-    dolmus: [2088, 1026],
     teker: [1312, 1312],
     gobek: [504, 504],
     ot: [2688, 1132],
@@ -17,39 +16,32 @@ export function baslat() {
     kafe: [2688, 1512],
     nazar: [227, 1018],
     jant: [300, 300],
+    "dolmus-2": [2088, 1026],
+    "dolmus-gece-2": [3000, 1156],
+    "dolmus-sabah-2": [2088, 1156],
+    "taksi-2": [2112, 940],
+    "okul-sira": [1172, 572],
+    sokak: [2688, 1512],
+    durak: [2688, 1512],
     otel: [2688, 2412],
     "otel-sonuk": [2688, 2412],
     "okul-gece": [2688, 2412],
     "okul-sabah": [2688, 2412],
-    malatya: [2688, 2412],
     istanbul: [2688, 1512],
-    taksi: [2112, 800],
     jant2: [200, 200],
     "jant-gece": [300, 300],
-    "dolmus-gece": [3000, 1026],
-    "dolmus-sabah": [2088, 1026],
-    ogr1: [357, 1033],
-    ogr2: [368, 972],
-    ogr3: [327, 908],
-    ogr4: [368, 949],
-    ogr5: [335, 943],
-    sof1: [394, 1127],
-    sof2: [401, 1107],
-    sof3: [354, 1129],
     arka: [1028, 1200],
     "masal-s": [2688, 1512],
-    "relief-s": [2688, 2412],
     "oyun-s": [2688, 1512],
     "ekran-masal": [508, 1102],
-    "ekran-relief-1": [414, 915],
-    "ekran-relief-2": [416, 915],
     "ekran-oyun-1": [620, 1347],
     "ekran-oyun-2": [620, 1347],
     "ord-1": [1400, 1050],
     "ord-2": [1400, 1050],
     "ord-3": [1400, 1050],
   };
-  const SON = 31,
+  const SON = 33.2,
+    EK = 2.2, // Relief sahnesi için eklenen süre: 24. noktadan sonraki sahneler bu kadar kayar
     az = matchMedia("(prefers-reduced-motion:reduce)"),
     parmak = matchMedia("(pointer:coarse)").matches;
   const kucuk = parmak || Math.max(innerWidth, innerHeight) * devicePixelRatio < 1500;
@@ -88,13 +80,13 @@ export function baslat() {
     s5: [13.2, 18.1],
     s6: [17, 20.7],
     s8: [19.6, 23.7],
-    s9: [22.5, 26.3],
-    s10: [24.9, 29.1],
-    s7: [27.7, 31],
+    s9: [22.5, 28.5],
+    s10: [27.1, 31.3],
+    s7: [29.9, 33.2],
   };
   const resimler = Array.from(document.querySelectorAll<El>("#sahne img"));
   for (const r of resimler) r.ad = (r.dataset.g || r.dataset.t)!;
-  const araligi = (r: El) => ARALIK[r.closest(".sc")?.id ?? ""] ?? [10, 26.3];
+  const araligi = (r: El) => ARALIK[r.closest(".sc")?.id ?? ""] ?? [10, 28.5];
   const adres = (r: El) => "/d/" + r.ad + (r.dataset.g && kucuk ? "-k" : "") + ".webp";
   const yukle = (r: El) => {
     if (r.getAttribute("src")) return Promise.resolve();
@@ -187,7 +179,8 @@ export function baslat() {
     gor(e, v);
     if (v) e.style.transform = `translate3d(0,${(y - 110).toFixed(1)}px,0)`;
   };
-  function ciz(t: number, z: number) {
+  function ciz(T: number, z: number) {
+    const t = T < 24 ? T : Math.max(24, T - EK);
     // ---------- 1. açılış ve teker
     const son = 0.56 * capraz,
       gen = dik ? vw * 1.3 : Math.min(vw * 0.56, sv * 1.18),
@@ -343,6 +336,26 @@ export function baslat() {
         koy(w, x + (c - 92.7) * v, yer - 1006 * v + (872 - 92.7) * v, 0.618 * v, x / (141 * v));
       });
     };
+    // Kamera: [an, resimde bakılan nokta x y, ölçek]; noktalar arasında yumuşak kayar, resmin dışına taşmaz
+    const kam = (an: number, yol: [number, number, number, number][], alt: number) => {
+      let i = 0;
+      while (i < yol.length - 2 && an > yol[i + 1][0]) i++;
+      const a = yol[i],
+        b = yol[i + 1],
+        q = git(an, a[0], b[0]),
+        k = ustel(a[3], b[3], q);
+      return { k, x: kis(vw / 2 - ar(a[1], b[1], q) * k, vw - 2688 * k, 0), y: kis(alt * 0.52 - ar(a[2], b[2], q) * k, alt - 1512 * k, 0) };
+    };
+    // uygulama bildirimi: resimdeki bir noktanın üstünde (ya da solunda) durur, ekrandan taşmaz
+    const bildir = (i: string, ix: number, iy: number, p: { k: number; x: number; y: number }, o: number, sol = false) => {
+      const e = $(i);
+      say(e, o);
+      if (o <= 0) return;
+      const w = e.offsetWidth,
+        h = e.offsetHeight,
+        x = kis(p.x + ix * p.k - (sol ? w : w / 2), 12, vw - w - 12);
+      e.style.transform = `translate3d(${x.toFixed(1)}px,${(p.y + iy * p.k - (sol ? h / 2 : h) + (1 - o) * 14).toFixed(1)}px,0) scale(${(0.9 + 0.1 * o).toFixed(3)})`;
+    };
     // ---------- 4. gece otel. Kafeden buraya dolmuş ekranı silerek geçer
     const genis = vw > 600,
       sis = $("silen"),
@@ -400,37 +413,30 @@ export function baslat() {
         k0 = cov * (dik ? 1.02 : 1.05),
         k1 = dik ? Math.max(0.4, vw / 860) : Math.max(cov * 1.5, vh / 1080),
         k = ustel(k0, k1, git(t, 14.2, 16.3)) * (1 + 0.02 * ara(t, 16.3, 18));
-      const hx = ar(vw / 2, dik ? vw / 2 : vw * 0.68, git(t, 14.6, 16.2)),
+      const hx = ar(vw / 2, dik ? vw / 2 - 290 * k * git(t, 15.7, 16.7) : vw * 0.5, git(t, 14.6, 16.2)),
         hy = dik ? sv * (genis ? 0.36 : 0.31) : vh * 0.5,
         yk = kis(hy - 960 * k, vh - 1512 * k, 900 * k),
         y = ar(yk, dik ? hy - 960 * k : yk, ge) + (1 - git(t, 13.3, 14.6)) * D * 0.6,
         x = kis(hx - 1344 * k, vw - 2688 * k, 0);
       const g = $("ogece"),
         m = $("osabah"),
-        gun = git(t, 14.95, 15.65);
+        gun = git(t, 15.15, 15.6);
       gor(g, !!g.tamam && gun < 1);
       koy(g, x, y - 900 * k, k);
       say(m, gun);
       koy(m, x, y - 900 * k, k);
-      // gece gelen dolmuş kapıda bekler, gün doğar, çekilince kart sırası görünür
-      const vv = 0.44 * k,
-        gir = 1 - Math.pow(1 - ara(t, 14.25, 15.0), 2),
-        cik = Math.pow(ara(t, 15.6, 16.5), 2),
-        dx = x + 1390 * k - 1044 * vv,
-        ax = ar(-2700 * vv, dx, gir) + cik * (vw + 80 - dx);
-      arac("ds", ["ds1", "ds2"], ax, y + 1478 * k, vv, gun > 0 ? 1 : 0);
-      arac("dg", ["dg1", "dg2"], ax, y + 1478 * k, vv, 1 - gun);
-      // sıra: çocuklar kapıya doğru birer birer ilerler
-      kes($("kuyruk"), cik < 1 ? `inset(0 ${kis(vw - (cik > 0 ? ax + 1044 * vv : 0), 0, vw).toFixed(1)}px 0 0)` : "none");
-      const boy = 0.262 * k,
-        sira = [0, 1, 2, 3, 4];
-      sira.forEach((i) => {
-        const e = $("c" + (i + 1)),
-          a = ara(t, 16.15 + i * 0.09, 16.6 + i * 0.09),
-          ad = yum(a) * 74;
-        gor(e, !!e.tamam);
-        koy(e, x + (1500 + i * 85 - ad) * k, y + (1400 + (i % 2) * 7) * k - (N[e.ad][1] - 7) * boy - Math.abs(Math.sin(a * Math.PI * 2)) * 4 * k, boy);
-      });
+      // Dolmuş durmadan geçer. Kapının önünü kapattığı anda gün doğar, arkasında kart sırası kalır
+      const vv = 0.62 * k,
+        gx = 190 + 2444 * (t - 15.15),
+        ax = x + gx * k,
+        yolda = gx > -2000 && gx < 2700;
+      arac("ds", ["ds1", "ds2"], ax, y + 1496 * k, vv, yolda && gun > 0 ? 1 : 0);
+      arac("dg", ["dg1", "dg2"], ax, y + 1496 * k, vv, yolda ? 1 - gun : 0);
+      const c = $("sira"),
+        dik5 = ax + 1044 * vv;
+      gor(c, !!c.tamam && gun > 0 && dik5 > 0);
+      koy(c, x + 1309 * k, y + 940 * k, k);
+      kes($("kuyruk"), dik5 < vw ? `inset(0 ${kis(vw - dik5, 0, vw).toFixed(1)}px 0 0)` : "none");
       zem("z5", y + 1512 * k);
     }
     // silecek: ekranın altındaki bir noktadan döner, arkasında yeni sahneyi bırakır
@@ -454,30 +460,32 @@ export function baslat() {
       kol.style.height = uz * 1.1 + "px";
       kol.style.transform = `translate3d(${(px - 9).toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${(ko + Math.PI).toFixed(4)}rad)`;
     }
-    // ---------- 6. yağmurda 44 Taksi
+    // ---------- 6. yağmurda 44 Taksi: dolmuş geçer, kamera durağa yaklaşır, taksi yanaşır, çağrı gelince kalkar
     const s6 = t > 17.05 && t < 20.65;
     gor($("s6"), s6);
     if (s6) {
-      const k = dik ? (vw * 2.5) / 2688 : cov * 1.08,
-        alt = dik ? sv * (genis ? 0.72 : 0.64) : vh + (1512 * k - vh) * 0.25,
-        y = alt - 1512 * k,
-        gel = ara(t, 17.35, 18.65),
-        git2 = ara(t, 19.35, 20.5),
-        x = kis((dik ? vw * 0.5 : vw * 0.5) - ar(1100, 1400, ara(t, 17, 20.6)) * k, vw - 2688 * k, 0);
-      const m = $("malatya");
+      const alt = dik ? sv * (genis ? 0.7 : 0.64) : vh,
+        k0 = dik ? Math.max(alt / 1512, vw / 2688) * 1.04 : cov * 1.03,
+        p = kam(
+          t,
+          dik
+            ? [[17, 1640, 700, k0], [18.1, 1760, 740, k0], [19, 1880, 860, k0 * 1.36], [20.7, 1890, 870, k0 * 1.4]]
+            : [[17, 1300, 756, k0], [18.1, 1344, 756, k0 * 1.02], [19, 1720, 905, k0 * 1.27], [20.7, 1735, 905, k0 * 1.31]],
+          alt,
+        ),
+        m = $("durak");
       gor(m, !!m.tamam);
-      koy(m, x, y - 900 * k, k);
-      // durak: dolmuş önden geçer, arkasında bekleyen taksi ve telefonuna bakan şoförler kalır
-      const gn = dik ? vw * 0.86 : Math.min(vw * (vw < 1200 ? 0.35 : 0.42), vh * 0.88),
-        v = gn / 2112,
-        dv = v * (dik ? 1.25 : 1.3),
-        dgx = ar(-3000 * dv, vw + 60, gel),
-        tx0 = vw * (dik ? 0.03 : vw < 1200 ? 0.45 : 0.36),
-        tx = tx0 + git2 * git2 * vw * 0.95,
-        ty = y + 1420 * k - 790 * v,
-        a = (tx + gn) / (101 * v);
-      const e = $("taksi-arac"),
-        ok = !!e.tamam;
+      koy(m, p.x, p.y, p.k);
+      // taksi
+      const v = (dik ? 0.5 : 0.6) * p.k,
+        dur = dik ? 1352 : 1405,
+        gel = 1 - Math.pow(1 - ara(t, 18.05, 18.85), 2.4),
+        kalk = Math.pow(ara(t, 19.4, 20.4), 2),
+        tx = p.x + (ar(-1700, dur, gel) + kalk * 2400) * p.k,
+        ty = p.y + (dik ? 1385 : 1448) * p.k - 790 * v,
+        a = tx / (101 * v),
+        e = $("taksi-arac"),
+        ok = !!e.tamam && t > 18;
       gor(e, ok);
       koy(e, tx, ty, v);
       (
@@ -490,16 +498,11 @@ export function baslat() {
         gor(w, ok && !!w.tamam);
         koy(w, tx + (c - 100) * v, ty + 541.2 * v, v, a);
       });
-      const perde = dgx + 1044 * dv;
-      kes($("durak"), gel < 1 ? `inset(0 ${kis(vw - perde, 0, vw).toFixed(1)}px 0 0)` : "none");
-      const sv0 = v * 0.76;
-      (dik ? [0.13, 0.42, 0.7] : [0.98, 1.13, 1.28]).forEach((o, i) => {
-        const s = $("f" + (i + 1));
-        gor(s, !!s.tamam);
-        koy(s, tx0 + o * gn, y + (dik ? 1322 : 1385) * k - (N[s.ad][1] - 7) * sv0, sv0);
-      });
-      arac("tg", ["tg1", "tg2"], dgx, y + 1492 * k, dv);
-      zem("z6", y + 1512 * k);
+      const dv = (dik ? 0.62 : 0.78) * p.k,
+        gx = ar(-2500, 3000, ara(t, 17.3, 18.55));
+      arac("tg", ["tg1", "tg2"], p.x + gx * p.k, p.y + 1484 * p.k, dv, gx > -2500 && gx < 3000 ? 1 : 0);
+      bildir("b-taksi", 1890, 655, p, Math.min(ara(t, 18.95, 19.12), 1 - ara(t, 19.6, 19.75)));
+      zem("z6", p.y + 1512 * p.k);
       const dz = az.matches ? 0 : (z * 0.95) % 512;
       $("yagmur").style.transform = `translate3d(${(-dz * 0.22).toFixed(1)}px,${dz.toFixed(1)}px,0)`;
       kes($("s6"), sin2 > 0 ? dilim(-1.8, aci(1 - sin2)) : "none");
@@ -518,45 +521,65 @@ export function baslat() {
       koy(e, p.x + (ox - en / 2) * p.k, p.y + oy * p.k - (N[e.ad][1] * w * p.k) / 2, w * p.k);
     };
     // ---------- 7. TaleTrails: gece ormanında masal; sahne kitap sayfası gibi çevrilir
-    const cev = git(t, 22.5, 23.6),
-      kX = ar(vw, -vw * 0.02, cev),
-      s8 = t > 19.65 && t < 23.62;
+    const iris = ara(t, 22.55, 23.5),
+      s8 = t > 19.65 && t < 23.52;
     gor($("s8"), s8);
-    const syf = $("sayfa"),
-      sg = Math.sin(Math.PI * cev) * Math.min(vw * 0.5, vh * 0.55);
-    gor(syf, cev > 0 && cev < 1);
-    if (cev > 0 && cev < 1) syf.style.transform = `translate3d(${kX.toFixed(1)}px,0,0) scaleX(${(sg / 400).toFixed(4)})`;
+    let bx = vw / 2,
+      by = vh / 2;
     if (s8) {
       const p = cihaz(778, 960, 19.7, 23.6);
       gor($("masal"), !!$("masal").tamam);
       koy($("masal"), p.x, p.y, p.k);
       zem("z8", p.y + 1512 * p.k);
       ekran("em", 1344, 778, 440, p);
-      kes($("s8"), cev > 0 ? `inset(0 ${(vw - kX).toFixed(1)}px 0 0)` : "none");
+      bx = p.x + 1344 * p.k;
+      by = p.y + 640 * p.k;
     }
-    // ---------- 8. Relief: iki telefon yan yana
+    // ---------- 8. Relief: masaldaki ateş böceğinin ışığı sokak lambasına döner. Balkon, kapı, bütün sokak
     const gec2 = ara(t, 24.9, 26.2),
       silX2 = ar(-1500 * silK, vw + 60, gec2),
-      s9 = t > 22.5 && t < 26.25;
+      s9 = t > 22.55 && t < 26.25;
     gor($("s9"), s9);
     if (gec2 > 0 && gec2 < 1 && sis.tamam) {
       gor(sis, true);
       koy(sis, silX2, -128 * silK, silK, 0);
     }
+    const isik = $("isik");
+    say(isik, s9 ? Math.min(ara(iris, 0, 0.06), 1 - ara(iris, 0.55, 0.85)) : 0);
     if (s9) {
-      const p = cihaz(781, 960, 22.5, 26);
-      if (dik) {
-        p.k = Math.min((vw * 0.94) / 1160, (0.5 * sv) / 960) * (1 + 0.03 * ara(t, 22.5, 26));
-        p.x = vw / 2 - 1344 * p.k;
-        p.y = sv * (genis ? 0.34 : 0.3) - 781 * p.k;
-      }
-      const r = $("relief-fon");
+      const alt = dik ? sv * (genis ? 0.7 : 0.64) : vh,
+        k0 = dik ? Math.max(alt / 1512, vw / 2688) * 1.02 : cov * 1.02,
+        yk = k0 * (dik ? 1.95 : 1.8),
+        p = kam(
+          T,
+          [
+            [22.5, 420, 740, k0 * 1.5],
+            [23.35, 520, 720, k0 * 1.5],
+            [24, 1880, 620, yk],
+            [24.4, 1890, 630, yk * 1.03],
+            [24.95, 1990, 1060, yk],
+            [25.25, 1990, 1070, yk * 1.03],
+            dik ? [25.8, 1930, 756, k0] : [25.8, 1344, 756, k0],
+            dik ? [28.5, 1950, 756, k0 * 1.04] : [28.5, 1380, 756, k0 * 1.04],
+          ],
+          alt,
+        ),
+        r = $("sokak-r");
       gor(r, !!r.tamam);
-      koy(r, p.x, p.y - 900 * p.k, p.k);
+      koy(r, p.x, p.y, p.k);
       zem("z9", p.y + 1512 * p.k);
-      ekran("er1", 1014, 781, 440, p);
-      ekran("er2", 1674.5, 781, 440, p);
-      kes($("s9"), gec2 > 0 ? `inset(0 0 0 ${kis(silX2 + 1411 * silK, 0, vw).toFixed(1)}px)` : "none");
+      bildir("b-elif", dik ? 1880 : 1690, dik ? 452 : 560, p, ara(T, 24, 24.2), !dik);
+      bildir("b-ona", dik ? 2010 : 1960, dik ? 935 : 1010, p, ara(T, 24.95, 25.15), !dik);
+      let c = "none";
+      if (iris < 1) {
+        const q = yum(iris),
+          rr = capraz * 1.15 * Math.pow(iris, 2.3) + 2,
+          cx = ar(bx, p.x + 396 * p.k, q),
+          cy = ar(by, p.y + 770 * p.k, q);
+        c = `circle(${rr.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+        isik.style.transform = `translate3d(${(cx - 500).toFixed(1)}px,${(cy - 500).toFixed(1)}px,0) scale(${((rr + 26) / 300).toFixed(4)})`;
+      } else if (gec2 > 0) c = `inset(0 0 0 ${kis(silX2 + 1411 * silK, 0, vw).toFixed(1)}px)`;
+      kes($("s9"), c);
     }
     // ---------- 9. oyun: ön paneldeki telefon; ekranının içinden son durağa geçilir
     const s10 = t > 24.9 && t < 29.1,
@@ -603,7 +626,8 @@ export function baslat() {
       koy(r, x + 1344 * k - 514 * q + h * 0.1, yer - 1190 * q + (az.matches ? 0 : Math.sin(z * 0.02) * 0.4), q);
     }
     // ---------- yazılar
-    const yaz = (i: string, g0: number, g1: number, c0: number, c1: number, alt: number) => {
+    const tt = t;
+    const yaz = (i: string, g0: number, g1: number, c0: number, c1: number, alt: number, t = tt) => {
       const e = $(i),
         o = Math.min(g0 === g1 ? 1 : ara(t, g0, g1), 1 - ara(t, c0, c1));
       say(e, o);
@@ -620,9 +644,9 @@ export function baslat() {
     const u = dik ? pay + 10 : pay,
       d4 = yaz("y4", 11.35, 11.7, 12.75, 13.05, u),
       e5 = yaz("y5", 15.75, 16.1, 17.0, 17.25, u),
-      f6 = yaz("y6", 18.2, 18.55, 19.65, 19.9, u);
+      f6 = yaz("y6", 18.6, 18.9, 19.65, 19.9, u);
     const g8 = yaz("y8", 20.8, 21.15, 22.25, 22.5, u),
-      h9 = yaz("y9", 23.6, 23.95, 24.75, 25, u),
+      h9 = yaz("y9", 25.65, 25.95, 26.95, 27.2, u, T),
       i10 = yaz("y10", 26.1, 26.4, 27.45, 27.75, u);
     yaz("y7", 29.7, 30.2, 40, 41, sv * (dik ? 0.68 : 0.58));
     say($("golge"), Math.max(b, c, d4, e5, f6, g8, h9, i10));
@@ -638,7 +662,7 @@ export function baslat() {
     const m = Math.max(1, $("iz").offsetHeight - vh - bar);
     hedef = kis(scrollY / m) * SON;
     if (az.matches)
-      hedef = [0, 4.6, 8.5, 9, 9.7, 12.5, 14.6, 16.6, 19, 21.6, 24.2, 26.8, 31].reduce((a, b) => (Math.abs(b - hedef) < Math.abs(a - hedef) ? b : a));
+      hedef = [0, 4.6, 8.5, 9, 9.7, 12.5, 14.6, 16.6, 19, 21.6, 26.4, 29, 33.2].reduce((a, b) => (Math.abs(b - hedef) < Math.abs(a - hedef) ? b : a));
   };
   function kare(z: number) {
     if (bitti) return;

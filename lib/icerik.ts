@@ -17,7 +17,7 @@ type Icerik = {
   menu: { dil: string; dilHref: string; atla: string };
   giris: string;
   sahneler: Sahne[];
-  yolculuk: { slogan: string; kaydir: string; koltuk: string; giris: string; ord: string[]; son: string };
+  yolculuk: { slogan: string; kaydir: string; koltuk: string; giris: string; ord: string[]; son: string; elif: string[]; ona: string[]; cagri: string[] };
   hat: { menu: string; projeler: string; siteler: string; iletisim: string; son: string };
   siteler: { baslik: string; giris: string; ac: string; liste: Site[] };
   simdi: { baslik: string; metin: string };
@@ -42,6 +42,9 @@ export const icerik: Record<Dil, Icerik> = {
     menu: { dil: "English", dilHref: "/en", atla: "İçeriğe geç" },
     giris: "Otel, okul ve kafelerin günlük işini yürüten yazılım sistemleri geliştiriyorum: otel programı SeaPMS, kafe sistemi Ord, okullar için kartlı giriş ve taksi uygulaması 44 Taksi. Diyarbakır'da yaşıyorum, bilgisayar mühendisliği okuyorum.",
     yolculuk: {
+      elif: ["15. gün", "Bugün iyiyim"],
+      ona: ["Elif bugün iyi", "Çikolata almayı unutma"],
+      cagri: ["Yeni çağrı", "Yolcu 2 dakika uzakta"],
       slogan: "Otel, okul ve kafe için yazılım sistemleri",
       kaydir: "Aşağı kaydır, dolmuş kalkıyor",
       koltuk: "Buyur, ön koltuk boş",
@@ -73,7 +76,7 @@ export const icerik: Record<Dil, Icerik> = {
         kisa: "Adet döngüsü takibi. Kadın gününü işliyor, partneri 6 haneli bir kodla bağlanıyor. Neyi göreceğini kadın seçiyor.",
         metin:
           "Adet döngüsü takibi. Kadın gününü işliyor, partneri 6 haneli bir kodla bağlanıp o gün nasıl olduğunu görüyor. Partnerin neyi göreceğini kadın seçiyor.",
-        durum: "Özel testte. Gördüğün ekranlar yeni arayüzün tasarımı.",
+        durum: "Özel testte.",
       },
       {
         id: "otel",
@@ -133,6 +136,9 @@ export const icerik: Record<Dil, Icerik> = {
     menu: { dil: "Türkçe", dilHref: "/", atla: "Skip to content" },
     giris: "I build software systems that run the daily work of hotels, schools and cafés: SeaPMS for hotels, Ord for cafés, card entry for schools and the taxi app 44 Taksi. I live in Diyarbakır, Turkey, and study computer engineering.",
     yolculuk: {
+      elif: ["Day 15", "I feel good today"],
+      ona: ["Elif feels good today", "Don’t forget the chocolate"],
+      cagri: ["New ride", "Rider is 2 minutes away"],
       slogan: "Software systems for hotels, schools and cafés",
       kaydir: "Scroll down, the minibus is leaving",
       koltuk: "Hop in, the front seat is free",
@@ -164,7 +170,7 @@ export const icerik: Record<Dil, Icerik> = {
         kisa: "Period tracking for two. She logs her day, her partner connects with a 6-digit code. She chooses what he can see.",
         metin:
           "Period tracking for two. She logs her day, her partner connects with a 6-digit code and sees how she is doing. She chooses what he can see.",
-        durum: "In private testing. The screens shown are the new interface design.",
+        durum: "In private testing.",
       },
       {
         id: "otel",
@@ -212,7 +218,7 @@ export const icerik: Record<Dil, Icerik> = {
     },
     simdi: {
       baslik: "Entry system for schools",
-      metin: "This is what I'm building now. Students tap their card at the gate, and if one doesn't arrive or leaves during class, the parents get a text message.",
+      metin: "This is what I'm building now. Students will tap their card at the gate and the school will see who is missing in one list. A staff member checks it before the parents are told.",
     },
     kimlik: { meslek: "Software developer", konular: ["Hotel management software", "Restaurant and café ordering systems", "School entry and parent notification systems", "Taxi apps", "Database design", "Mobile app development"] },
     iletisim: { baslik: "Write to me", metin: "If something in your business is still done by hand, or you have an app in mind, tell me about it." },

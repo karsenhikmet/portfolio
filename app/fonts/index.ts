@@ -6,6 +6,7 @@ const latin = localFont({
   weight: "200 900",
   variable: "--mona",
   display: "swap",
+  adjustFontFallback: false, // yoksa Next araya Arial koyar, ğ ş İ Arial'le çizilir
   declarations: [
     { prop: "font-stretch", value: "75% 125%" },
     {
@@ -37,6 +38,7 @@ const alfa = localFont({
   src: "./alfa-slab-one-latin-400-normal.woff2",
   variable: "--alfa",
   display: "swap",
+  adjustFontFallback: false,
   declarations: [{ prop: "unicode-range", value: "U+0000-00FF,U+0131,U+2000-206F" }],
 });
 
